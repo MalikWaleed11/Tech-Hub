@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -7,6 +9,7 @@ import { Providers } from "@/components/site/providers";
 import { themeScript } from "@/components/site/theme";
 import { localeDirection, routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
+import { openGraph, SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -31,8 +34,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${t("siteName")}` },
     description: t("description"),
+    applicationName: t("siteName"),
+    openGraph: openGraph(locale, t("title"), t("description")),
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
+    formatDetection: { telephone: false, email: false, address: false },
   };
 }
 
@@ -69,6 +77,9 @@ export default async function LocaleLayout({
             {children}
           </Providers>
         </NextIntlClientProvider>
+        {/* Cookie-free analytics and real-visitor speed measurements. They only send data on Vercel. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
