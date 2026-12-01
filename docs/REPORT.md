@@ -104,7 +104,8 @@ change.
 
 ## Known issues
 
-- **Code not yet on GitHub.** It only exists in a temporary workspace. Checklist step A comes first.
+- **The repository is public** (github.com/MalikWaleed11/Tech-Hub), so nightly backups stay off until it
+  is made private (README, checklist step A). No passwords or keys are in the code.
 - **Rare hydration warning in automated tests** (React #418) after a full order flow in the same tab.
   It has no visible effect, and it never appeared in 60 fresh page loads. Details are in
   `docs/known-issues.md`.

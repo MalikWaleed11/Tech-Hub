@@ -183,18 +183,15 @@ These need your accounts, your money or your judgement, so nobody else can do th
 in order. Never paste a password, API key or token into a chat, including with Claude. Keys go only into
 Vercel's settings or GitHub's secrets screens.
 
-### A. Get the code into GitHub (do this first)
+### A. GitHub (done)
 
-Right now the code only exists in a temporary cloud workspace, which is deleted after a period of
-inactivity.
+The code is in https://github.com/MalikWaleed11/Tech-Hub. Your GitHub account is connected to Claude,
+so Claude can push changes there.
 
-- [ ] Go to https://github.com/new. Name: `corner-sites`. Choose **Private**. Leave "Add a README"
-      **unticked**. Click **Create repository**.
-- [ ] Go to https://claude.ai/connect-github and connect your GitHub account. When asked, install the
-      Claude GitHub App on the `corner-sites` repository.
-- [ ] Tell Claude the repository name (for example `your-username/corner-sites`), so it can push the code.
-- [ ] In the repository, open `.github/CODEOWNERS` and replace `@OWNER_GITHUB_USERNAME` with your
-      GitHub username.
+- [ ] **Recommended: make the repository private.** It is public now, so anyone can read the code, and
+      the nightly database backups stay switched off (see J). To change it: **Tech-Hub** → **Settings** →
+      **General** → scroll to **Danger Zone** → **Change repository visibility** → **Private**.
+      Nothing else needs to change.
 
 ### B. Vercel (hosting)
 
