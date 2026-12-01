@@ -7,6 +7,18 @@ export const TEST_PASSWORD = process.env.TEST_ADMIN_PASSWORD ?? "local-dev-passw
 export async function expectNoA11yViolations(page: Page, label = page.url()) {
   // Scan only after React has finished hydrating, so the scanner never races the page.
   await page.waitForSelector("html[data-hydrated]", { state: "attached" });
+  // Sections marked .defer-render are laid out only near the screen, with a placeholder height until then.
+  // Scroll through once, as a visitor would, so every section has its real size; otherwise the scanner
+  // measures rows overflowing a placeholder and reports overlaps nobody can ever tap.
+  await page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      await frame();
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await frame();
+  });
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
