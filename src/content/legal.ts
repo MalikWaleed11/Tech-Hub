@@ -27,7 +27,7 @@ export const PRIVACY: Record<"en" | "ar", LegalDoc> = {
         heading: "What I collect",
         body: [
           "When you order a website or ask for a free mockup: your business name, your name (optional), the contact you choose (Discord username, WhatsApp number or email), an email for receipts if you give one, your notes, your choices and the order total, and the currency you viewed prices in.",
-          "If you upload files on your status page (a logo or photos), I store them privately. Only I can open them.",
+          "If you send files with a mockup request or on your status page (a logo or photos), I store them privately. Only I can open them, and they are deleted along with the request or order they belong to.",
           "When you pay, PayPal handles the payment. I only record the amount, the date and the PayPal transaction reference.",
           "To stop spam, the order forms check a short-lived, salted fingerprint of your IP address (the address itself is never stored) and may use Cloudflare Turnstile, which checks your browser is genuine.",
           "I count page visits and steps of the order form with Vercel Web Analytics. It doesn't use cookies and doesn't identify you.",
@@ -82,7 +82,7 @@ export const PRIVACY: Record<"en" | "ar", LegalDoc> = {
         heading: "ما الذي أجمعه",
         body: [
           "عند طلب موقع أو تصميم مجاني: اسم نشاطك، واسمك (اختياري)، ووسيلة التواصل التي تختارها (اسم المستخدم في ديسكورد أو رقم واتساب أو البريد الإلكتروني)، وبريد للإيصالات إن أعطيتني إياه، وملاحظاتك، واختياراتك وإجمالي الطلب، والعملة التي عرضت بها الأسعار.",
-          "إذا رفعت ملفات في صفحة حالة طلبك (شعار أو صور)، أحفظها بشكل خاص ولا يستطيع فتحها أحد غيري.",
+          "إذا أرسلت ملفات مع طلب التصميم المجاني أو في صفحة حالة طلبك (شعار أو صور)، أحفظها بشكل خاص ولا يستطيع فتحها أحد غيري، وتُحذف مع الطلب الذي تتبعه.",
           "عند الدفع، يتولى PayPal عملية الدفع، وأسجّل فقط المبلغ والتاريخ ورقم العملية في PayPal.",
           "لمنع الرسائل المزعجة، تتحقق نماذج الطلب من بصمة مؤقتة ومشفرة لعنوان IP الخاص بك (لا يُحفظ العنوان نفسه أبدًا)، وقد تستخدم Cloudflare Turnstile للتحقق من أن متصفحك حقيقي.",
           "أحصي زيارات الصفحات وخطوات نموذج الطلب عبر Vercel Web Analytics، وهو لا يستخدم ملفات تعريف الارتباط ولا يحدد هويتك.",

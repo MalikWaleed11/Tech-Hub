@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CheckIcon } from "@/components/ui/icons";
 import { SITE } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
+import { uploadsEnabled } from "@/server/uploads";
 import { ClientMessages } from "./client-messages";
 import { MockupForm } from "./mockup-form";
 
@@ -52,7 +53,7 @@ export async function MockupSection() {
           </p>
         </div>
         <ClientMessages namespaces={["common", "mockup", "contactFields"]}>
-          <MockupForm />
+          <MockupForm uploads={uploadsEnabled()} />
         </ClientMessages>
       </div>
     </section>

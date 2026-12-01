@@ -9,6 +9,7 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { CheckIcon, FileIcon, UploadIcon } from "@/components/ui/icons";
 import { Chip, ChipGroup } from "@/components/ui/radio";
 import { toast } from "@/components/ui/toast-store";
+import { MAX_UPLOAD_BYTES, safeFileName, UPLOAD_TYPES } from "@/core/upload-limits";
 import { postJson } from "@/lib/submit";
 
 /* ---------- Approve the first design ---------- */
@@ -41,8 +42,8 @@ export function DesignApprove({ token }: { token: string }) {
 
 /* ---------- Upload logo and photos (private Vercel Blob storage) ---------- */
 
-const TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "application/pdf"];
-const MAX = 10 * 1024 * 1024;
+const TYPES = UPLOAD_TYPES;
+const MAX = MAX_UPLOAD_BYTES;
 
 export function FileUpload({ token, orderId }: { token: string; orderId: string }) {
   const t = useTranslations("status");
@@ -64,7 +65,7 @@ export function FileUpload({ token, orderId }: { token: string; orderId: string 
       }
       setProgress(t("uploading", { name: file.name }));
       try {
-        const safe = file.name.replace(/[^\w.-]+/g, "-").slice(-80);
+        const safe = safeFileName(file.name);
         const blob = await upload(`orders/${orderId}/${safe}`, file, {
           access: "private",
           handleUploadUrl: `/api/status/${token}/upload`,

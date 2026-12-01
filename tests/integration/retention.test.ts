@@ -2,7 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { describe, expect, test } from "vitest";
 import { eraseClient, exportClient, toCsv } from "@/server/data";
 import { db } from "@/server/db";
-import { clients, mockupRequests, orderEvents, orders } from "@/server/db/schema";
+import { clients, mockupRequests, orderEvents, orders, uploads } from "@/server/db/schema";
 import { runRetention } from "@/server/maintenance";
 import { createMockupRequest } from "@/server/mockups";
 import {
@@ -17,6 +17,22 @@ import { createOrder } from "@/server/orders";
 import { sampleOrder } from "../support/factories";
 
 const me = { id: "owner", kind: "admin" as const };
+
+/** A stored-file record, as an upload would leave it. */
+async function fileFor(owner: { orderId: string } | { mockupId: string }, name: string) {
+  const [row] = await db()
+    .insert(uploads)
+    .values({
+      ...owner,
+      url: `https://files.example.test/${name}`,
+      pathname: `${"orderId" in owner ? `orders/${owner.orderId}` : `mockups/${owner.mockupId}`}/${name}`,
+      contentType: "image/png",
+      sizeBytes: 1000,
+      kind: "photo",
+    })
+    .returning({ id: uploads.id });
+  return row!.id;
+}
 
 async function age(table: "orders" | "mockup_requests", id: string, months: number) {
   await db().execute(
@@ -52,8 +68,15 @@ describe("retention policy", () => {
     });
     await age("mockup_requests", lead.id, 13);
 
+    // Files belong to the person, so they go with the records (and from storage, when it's connected).
+    await fileFor({ orderId: oldDeclined.id }, "declined.png");
+    await fileFor({ orderId: oldPaid.id }, "paid-logo.png");
+    await fileFor({ mockupId: lead.id }, "lead-photo.png");
+    const keep = await fileFor({ orderId: recentDeclined.id }, "recent.png");
+
     const result = await runRetention();
-    expect(result).toMatchObject({ deletedOrders: 1, deletedLeads: 1, erasedClients: 1 });
+    expect(result).toMatchObject({ deletedFiles: 3, deletedOrders: 1, deletedLeads: 1, erasedClients: 1 });
+    expect((await db().select({ id: uploads.id }).from(uploads)).map((u) => u.id)).toEqual([keep]);
     expect(await db().select().from(orders).where(eq(orders.id, oldDeclined.id))).toHaveLength(0);
     expect(await db().select().from(orderEvents).where(eq(orderEvents.orderId, oldDeclined.id))).toHaveLength(
       0,

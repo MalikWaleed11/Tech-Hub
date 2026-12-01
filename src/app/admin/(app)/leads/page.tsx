@@ -1,7 +1,7 @@
 import { LeadStatus } from "@/components/admin/forms";
 import { fmtDate } from "@/components/admin/labels";
 import { EmptyState } from "@/components/ui/display";
-import { UserIcon } from "@/components/ui/icons";
+import { DownloadIcon, UserIcon } from "@/components/ui/icons";
 import { listLeads } from "@/server/admin-queries";
 
 export const metadata = { title: "Leads" };
@@ -51,6 +51,22 @@ export default async function LeadsPage() {
                 ) : null}
                 {l.message ? (
                   <p className="mt-1 whitespace-pre-wrap rounded-md bg-band p-3">{l.message}</p>
+                ) : null}
+                {l.files.length ? (
+                  <ul className="mt-1 flex flex-col gap-1" aria-label="Files sent with this request">
+                    {l.files.map((f) => (
+                      <li key={f.id}>
+                        <a
+                          href={`/admin/files/${f.id}`}
+                          className="inline-flex min-h-9 items-center gap-2 font-medium text-accent-text hover:underline"
+                        >
+                          <DownloadIcon size={15} />
+                          <span dir="auto">{f.originalName ?? f.pathname.split("/").pop()}</span>
+                          <span className="text-ink-3">({Math.ceil(f.sizeBytes / 1024)} KB)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
                 <p className="text-xs text-ink-3">{fmtDate(l.createdAt)}</p>
               </div>

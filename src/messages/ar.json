@@ -278,7 +278,17 @@
     "reassure": "مجاني، ولن تدفع شيئًا لاحقًا إلا إذا قررت الطلب.",
     "successTitle": "وصلني طلبك. رقمه {ref}.",
     "successText": "سأصمم صفحتك الرئيسية وأرسلها لك عبر {channel}، عادةً خلال {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}. أرد خلال {hours} ساعة، {replyDays}.",
-    "successAnother": "أرسل طلبًا آخر"
+    "successAnother": "أرسل طلبًا آخر",
+    "filesLabel": "الشعار أو الصور",
+    "filesHint": "حتى {count} ملفات بصيغة JPG أو PNG أو WebP أو HEIC أو PDF، بحد أقصى {mb} ميغابايت للملف. تساعدني على مطابقة هويتك.",
+    "filesChoose": "اختر الملفات",
+    "filesRemove": "إزالة {name}",
+    "filesTooMany": "يمكنك إضافة {count} ملفات كحد أقصى.",
+    "filesType": "‏{name} ليس صورة أو ملف PDF، لذلك لم أضفه.",
+    "filesTooBig": "‏حجم {name} أكبر من {mb} ميغابايت، لذلك لم أضفه.",
+    "filesSending": "جارٍ إرسال ملفاتك…",
+    "filesSent": "{count, plural, one {أُرسل ملف واحد} two {أُرسل ملفان} few {أُرسلت # ملفات} many {أُرسل # ملفًا} other {أُرسل # ملف}} مع طلبك.",
+    "filesFailed": "تعذّر إرسال {names}. أرسلها لي عبر {channel} بدلًا من ذلك."
   },
   "contactFields": {
     "replyVia": "أين أرد عليك؟",

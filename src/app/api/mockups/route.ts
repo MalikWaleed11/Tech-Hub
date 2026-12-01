@@ -9,6 +9,7 @@ import { dispatchForOrder } from "@/server/notifications";
 import { deliverWithoutDatabase } from "@/server/notifications/fallback";
 import { OrderInputError } from "@/server/orders";
 import { allowRequest, clientIp } from "@/server/rate-limit";
+import { mockupUploadGrant, uploadsEnabled } from "@/server/uploads";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -32,7 +33,8 @@ export async function POST(req: Request) {
     after(() =>
       dispatchForOrder(null, row.id).catch((err) => log.error("dispatch after mockup failed", err)),
     );
-    return json({ ref: row.ref }, 201);
+    // Files are sent after the request is saved, so a slow upload can never lose the request itself.
+    return json({ ref: row.ref, upload: uploadsEnabled() ? mockupUploadGrant(row.id) : null }, 201);
   } catch (err) {
     if (err instanceof OrderInputError)
       return json({ error: "validation", fields: { [err.field]: err.message } }, 400);

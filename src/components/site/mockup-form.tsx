@@ -4,11 +4,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { AlertIcon, CheckIcon } from "@/components/ui/icons";
+import { AlertIcon, CheckIcon, CloseIcon, FileIcon, UploadIcon } from "@/components/ui/icons";
 import { Chip, ChipGroup } from "@/components/ui/radio";
 import { WEBSITE_TYPES } from "@/config/pricing";
 import { SITE } from "@/config/site";
 import type { Channel } from "@/core/contact";
+import {
+  MAX_FILES_PER_MOCKUP,
+  MAX_UPLOAD_BYTES,
+  MAX_UPLOAD_MB,
+  safeFileName,
+  UPLOAD_TYPES,
+} from "@/core/upload-limits";
 import { track } from "@/lib/analytics";
 import { postJson, type SubmitError } from "@/lib/submit";
 import { ContactFields, contactError, useContactErrorText } from "./contact-fields";
@@ -17,7 +24,32 @@ import { Turnstile } from "./turnstile";
 type Need = "new" | "redesign" | "unsure";
 const TYPES = ["restaurant", "clinic", "salon", "gym", "shop", "other"] as const;
 
-export function MockupForm() {
+type Grant = { id: string; expires: number; sig: string };
+type FileReport = { sent: number; failed: string[] };
+
+/** Sends each file straight to private storage, then confirms it so it shows on the lead in the admin. */
+async function sendFiles(files: File[], grant: Grant): Promise<FileReport> {
+  const { upload } = await import("@vercel/blob/client");
+  const report: FileReport = { sent: 0, failed: [] };
+  for (const file of files) {
+    try {
+      const blob = await upload(`mockups/${grant.id}/${safeFileName(file.name)}`, file, {
+        access: "private",
+        handleUploadUrl: "/api/mockups/upload",
+        clientPayload: JSON.stringify(grant),
+        contentType: file.type,
+      });
+      const r = await postJson("/api/mockups/files", { grant, pathname: blob.pathname, name: file.name });
+      if (r.ok) report.sent += 1;
+      else report.failed.push(file.name);
+    } catch {
+      report.failed.push(file.name);
+    }
+  }
+  return report;
+}
+
+export function MockupForm({ uploads = false }: { uploads?: boolean }) {
   const t = useTranslations("mockup");
   const tc = useTranslations("common");
   const tf = useTranslations("contactFields");
@@ -37,7 +69,11 @@ export function MockupForm() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<SubmitError | null>(null);
-  const [done, setDone] = useState<{ ref: string; channel: Channel } | null>(null);
+  const [done, setDone] = useState<{ ref: string; channel: Channel; files: FileReport | null } | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [fileNote, setFileNote] = useState<string | null>(null);
+  const [sendingFiles, setSendingFiles] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [engaged, setEngaged] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const started = useRef<number>(Date.now());
@@ -49,6 +85,21 @@ export function MockupForm() {
   };
   const show = (k: keyof typeof errors) => (touched[k] ? errors[k] : null);
 
+  function addFiles(list: FileList | null) {
+    if (!list?.length) return;
+    const next = [...files];
+    let note: string | null = null;
+    for (const file of Array.from(list)) {
+      if (!UPLOAD_TYPES.includes(file.type)) note = t("filesType", { name: file.name });
+      else if (file.size > MAX_UPLOAD_BYTES) note = t("filesTooBig", { name: file.name, mb: MAX_UPLOAD_MB });
+      else if (next.length >= MAX_FILES_PER_MOCKUP) note = t("filesTooMany", { count: MAX_FILES_PER_MOCKUP });
+      else if (!next.some((f) => f.name === file.name && f.size === file.size)) next.push(file);
+    }
+    setFiles(next);
+    setFileNote(note);
+    if (fileInput.current) fileInput.current.value = "";
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setTouched({ business: true, contact: true });
@@ -58,7 +109,7 @@ export function MockupForm() {
     }
     setBusy(true);
     setFailure(null);
-    const result = await postJson<{ ref: string }>("/api/mockups", {
+    const result = await postJson<{ ref: string; upload?: Grant | null }>("/api/mockups", {
       name,
       business,
       businessType,
@@ -71,11 +122,23 @@ export function MockupForm() {
       locale,
       bot: { website: honeypot, elapsedMs: Date.now() - started.current, turnstileToken: token ?? undefined },
     });
-    setBusy(false);
     if (result.ok) {
       track("mockup_submitted");
-      setDone({ ref: result.data.ref, channel });
+      // The request is already saved. Files go afterwards, and a failed file never undoes the request.
+      let report: FileReport | null = null;
+      const grant = result.data.upload;
+      if (files.length && grant) {
+        setSendingFiles(true);
+        report = await sendFiles(files, grant);
+        setSendingFiles(false);
+      } else if (files.length) {
+        report = { sent: 0, failed: files.map((f) => f.name) };
+      }
+      setBusy(false);
+      setFiles([]);
+      setDone({ ref: result.data.ref, channel, files: report });
     } else {
+      setBusy(false);
       setFailure(result.error);
     }
   }
@@ -98,6 +161,13 @@ export function MockupForm() {
             replyDays: SITE.reply.days[locale],
           })}
         </p>
+        {done.files?.sent ? <p className="text-ink-2">{t("filesSent", { count: done.files.sent })}</p> : null}
+        {done.files?.failed.length ? (
+          <p className="flex items-start gap-2 rounded-md bg-warning-soft p-3 text-sm">
+            <AlertIcon size={18} className="mt-0.5 shrink-0" />
+            {t("filesFailed", { names: done.files.failed.join(", "), channel: tf(done.channel) })}
+          </p>
+        ) : null}
         <Button
           variant="secondary"
           className="self-start"
@@ -195,6 +265,69 @@ export function MockupForm() {
           placeholder={t("messagePlaceholder")}
         />
       </Field>
+      {uploads ? (
+        <fieldset className="flex flex-col gap-2.5">
+          <legend className="text-sm font-semibold">
+            {t("filesLabel")} <span className="font-normal text-ink-3">{tc("optional")}</span>
+          </legend>
+          <p id="mk-files-hint" className="-mt-1 text-sm text-ink-3">
+            {t("filesHint", { count: MAX_FILES_PER_MOCKUP, mb: MAX_UPLOAD_MB })}
+          </p>
+          <input
+            ref={fileInput}
+            id="mk-files"
+            type="file"
+            multiple
+            tabIndex={-1}
+            accept={UPLOAD_TYPES.join(",")}
+            className="sr-only"
+            aria-hidden="true"
+            onChange={(e) => addFiles(e.target.files)}
+          />
+          {files.length ? (
+            <ul className="flex flex-col divide-y divide-line rounded-md border border-line">
+              {files.map((f) => (
+                <li
+                  key={`${f.name}-${f.size}`}
+                  className="flex min-h-12 items-center gap-3 ps-3 pe-1 text-sm"
+                >
+                  <FileIcon size={17} className="shrink-0 text-ink-3" />
+                  <span className="min-w-0 flex-1 truncate" dir="auto">
+                    {f.name}
+                  </span>
+                  <span className="num shrink-0 text-ink-3" dir="ltr">
+                    {Math.max(1, Math.round(f.size / 1024))} KB
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={t("filesRemove", { name: f.name })}
+                    onClick={() => setFiles((x) => x.filter((y) => y !== f))}
+                    className="grid size-11 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-ink/[0.06] hover:text-ink"
+                  >
+                    <CloseIcon size={17} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {files.length < MAX_FILES_PER_MOCKUP ? (
+            <Button
+              type="button"
+              variant="secondary"
+              className="self-start"
+              aria-describedby="mk-files-hint"
+              onClick={() => fileInput.current?.click()}
+            >
+              <UploadIcon size={18} />
+              {t("filesChoose")}
+            </Button>
+          ) : null}
+          <p aria-live="polite" className="text-sm text-warning empty:hidden">
+            {fileNote}
+          </p>
+        </fieldset>
+      ) : null}
+
       <ContactFields
         idPrefix="mk"
         channel={channel}
@@ -226,7 +359,7 @@ export function MockupForm() {
 
       <div className="flex flex-col gap-3 border-t border-line pt-5">
         <Button type="submit" size="lg" loading={busy} className="w-full sm:w-auto sm:self-start">
-          {busy ? t("submitting") : t("submit")}
+          {sendingFiles ? t("filesSending") : busy ? t("submitting") : t("submit")}
         </Button>
         <p className="text-sm text-ink-3">{t("reassure")}</p>
       </div>

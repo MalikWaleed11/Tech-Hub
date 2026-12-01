@@ -278,7 +278,17 @@
     "reassure": "Free, with nothing to pay later unless you decide to order.",
     "successTitle": "Got it. Your request is {ref}.",
     "successText": "I'll design your homepage and send it to you on {channel}, usually within {days} days. I reply within {hours} hours, {replyDays}.",
-    "successAnother": "Send another request"
+    "successAnother": "Send another request",
+    "filesLabel": "Logo or photos",
+    "filesHint": "Up to {count} files: JPG, PNG, WebP, HEIC or PDF, {mb} MB each at most. They help me match your brand.",
+    "filesChoose": "Choose files",
+    "filesRemove": "Remove {name}",
+    "filesTooMany": "You can add up to {count} files.",
+    "filesType": "{name} isn't a photo or PDF, so I left it out.",
+    "filesTooBig": "{name} is larger than {mb} MB, so I left it out.",
+    "filesSending": "Sending your files…",
+    "filesSent": "{count, plural, one {# file was} other {# files were}} sent with your request.",
+    "filesFailed": "{names} couldn't be sent. Please send them to me on {channel} instead."
   },
   "contactFields": {
     "replyVia": "Where should I reply?",

@@ -1,9 +1,11 @@
 import "server-only";
-import { and, eq, inArray, lt, notExists, sql } from "drizzle-orm";
+import { del } from "@vercel/blob";
+import { and, eq, inArray, isNull, lt, notExists, or, sql } from "drizzle-orm";
 import { CURRENCIES } from "@/config/currencies";
 import { SITE } from "@/config/site";
 import { db } from "./db";
-import { clients, fxRates, idempotencyKeys, mockupRequests, orders, rateLimits } from "./db/schema";
+import { clients, fxRates, idempotencyKeys, mockupRequests, orders, rateLimits, uploads } from "./db/schema";
+import { env } from "./env";
 import { fetchLiveRates } from "./fx";
 import { log } from "./log";
 
@@ -19,6 +21,27 @@ export async function runRetention(now = new Date()) {
   const closedBefore = months(SITE.retention.closedOrdersMonths);
   const leadsBefore = months(SITE.retention.mockupLeadsMonths);
   const paidBefore = months(SITE.retention.paidOrdersYears * 12);
+
+  // Files go first: once their database rows are gone, nothing would point to them any more.
+  // If storage can't be reached, this throws and nothing is deleted; the next daily run tries again.
+  const expiringFiles = await db()
+    .select({ url: uploads.url })
+    .from(uploads)
+    .leftJoin(orders, eq(uploads.orderId, orders.id))
+    .leftJoin(clients, eq(orders.clientId, clients.id))
+    .leftJoin(mockupRequests, eq(uploads.mockupId, mockupRequests.id))
+    .where(
+      or(
+        and(inArray(orders.status, ["declined", "cancelled"]), lt(orders.createdAt, closedBefore)),
+        // A client with a paid order past the limit is erased in full (below), so all their files go.
+        and(
+          isNull(clients.erasedAt),
+          sql`${orders.clientId} in (select o2.client_id from orders o2 where o2.status = 'paid_in_full' and o2.created_at < ${paidBefore})`,
+        ),
+        lt(mockupRequests.createdAt, leadsBefore),
+      ),
+    );
+  if (expiringFiles.length && env().BLOB_READ_WRITE_TOKEN) await del(expiringFiles.map((f) => f.url));
 
   return db().transaction(async (tx) => {
     // The history tables are append-only; this flag allows deletion inside this transaction only.
@@ -53,6 +76,7 @@ export async function runRetention(now = new Date()) {
       .where(lt(idempotencyKeys.createdAt, new Date(now.getTime() - 7 * 86_400_000)));
 
     const result = {
+      deletedFiles: expiringFiles.length,
       deletedOrders: deletedOrders.length,
       deletedLeads: deletedLeads.length,
       deletedClients: deletedClients.length,
@@ -77,6 +101,15 @@ export async function eraseClientTx(tx: Tx, clientId: string): Promise<number> {
     .update(orders)
     .set({ notes: null, adminNotes: null, designUrl: null })
     .where(eq(orders.clientId, clientId));
+  // Their logos and photos are personal data too. (The stored files are deleted before this runs.)
+  await tx
+    .delete(uploads)
+    .where(
+      inArray(
+        uploads.orderId,
+        tx.select({ id: orders.id }).from(orders).where(eq(orders.clientId, clientId)),
+      ),
+    );
   return 1;
 }
 

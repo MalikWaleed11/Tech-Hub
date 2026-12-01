@@ -148,12 +148,27 @@ export async function dashboardStats(now = new Date()) {
 }
 
 export async function listLeads() {
-  return db()
+  const leads = await db()
     .select()
     .from(mockupRequests)
     .where(isNull(mockupRequests.deletedAt))
     .orderBy(desc(mockupRequests.createdAt))
     .limit(200);
+  const ids = leads.map((l) => l.id);
+  const files = ids.length
+    ? await db()
+        .select({
+          id: uploads.id,
+          mockupId: uploads.mockupId,
+          originalName: uploads.originalName,
+          pathname: uploads.pathname,
+          sizeBytes: uploads.sizeBytes,
+        })
+        .from(uploads)
+        .where(inArray(uploads.mockupId, ids))
+        .orderBy(uploads.createdAt)
+    : [];
+  return leads.map((l) => ({ ...l, files: files.filter((f) => f.mockupId === l.id) }));
 }
 
 export async function listReviews() {
