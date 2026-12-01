@@ -15,7 +15,6 @@ export async function register() {
       dsn: config.SENTRY_DSN,
       environment: config.VERCEL_ENV ?? config.NODE_ENV,
       tracesSampleRate: 0,
-      sendDefaultPii: false,
       beforeSend(event) {
         // Strip anything that could identify a client: request bodies, cookies, IPs, query strings.
         if (event.request) {
