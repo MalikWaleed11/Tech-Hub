@@ -208,7 +208,8 @@ so Claude can push changes there.
       `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for you. If the dialog offers a separate database
       branch for each Preview deployment, turn it on, so test deployments never touch real orders.
 - [ ] **Storage** → **Create** → **Blob** → **Create** → connect it to the project. This fills in
-      `BLOB_READ_WRITE_TOKEN` and turns on client file uploads.
+      `BLOB_READ_WRITE_TOKEN` and turns on file uploads: logos and photos on the client status page and on
+      the free-mockup form. Files are private; only you can open them from the admin.
 
 ### D. Your own secrets
 
@@ -279,9 +280,12 @@ openssl rand -base64 32
 
 ### J. Monitoring and backups (all free)
 
-- [ ] **Uptime:** at https://uptimerobot.com → **New monitor** → type **HTTP(s)** → URL
-      `https://<your-project>.vercel.app/api/health` → every 5 minutes → alert to your email.
-      Use the plain `/api/health`, not `?deep=1`: the plain check never wakes the database, so it costs
+- [ ] **Uptime alerts on Discord.** UptimeRobot's free plan allows business use and includes Discord
+      alerts (checked December 2026: 50 monitors, a check every 5 minutes). 1. In Discord, make a second webhook for the same private channel (**Server Settings** →
+      **Integrations** → **Webhooks** → **New Webhook** → **Copy Webhook URL**). A separate webhook
+      makes it clear which messages come from the uptime monitor. 2. Sign up at https://uptimerobot.com. Open **Integrations** → **Discord** → paste the webhook URL →
+      save it. 3. **New monitor** → type **HTTP(s)** → URL `https://<your-project>.vercel.app/api/health` → every
+      5 minutes → under alert contacts, tick **Discord** (and your email as a backup) → **Create**. 4. Use the plain `/api/health`, not `?deep=1`: the plain check never wakes the database, so it costs
       nothing.
 - [ ] **Errors (optional):** at https://sentry.io create a **Next.js** project, copy its **DSN** → Vercel
       variable `SENTRY_DSN`. Personal data is stripped before anything is sent.
@@ -358,6 +362,7 @@ end to end: the restored copy had the same row counts, and the database rules st
 | Deploy fails with "Migration failed"                 | The database is unreachable or a migration has a problem. Check Vercel → Storage → Neon is connected. Never "fix" it by deleting tables.                                                                     |
 | No Discord or email for a new order                  | Admin → **Alerts** shows every notification and why it failed. Fix the cause (usually an expired key), then press **Retry**. Failed alerts are retried automatically, with growing gaps, for about 32 hours. |
 | Clients don't receive emails                         | Expected until step K is done: `CLIENT_EMAILS_ENABLED` must be `true` and the domain verified in Resend.                                                                                                     |
+| The mockup form has no file picker, or uploads fail  | Check Vercel → **Storage** → the Blob store is connected to the project, then redeploy. Without it, uploads stay switched off on purpose. Requests still arrive either way.                                  |
 | "Sign-in failed" on `/admin`                         | Check `ADMIN_GITHUB_ID` is your numeric id, and that the OAuth app's callback URL matches the site address exactly.                                                                                          |
 | The mockup or order form says "something went wrong" | The order is not lost. If the database was down, it was sent straight to your Discord and email instead. Check Vercel → **Logs**.                                                                            |
 | The uptime monitor says the site is down             | Open https://www.vercel-status.com, then Vercel → **Deployments**. To roll back: open the last good deployment → **⋯** → **Promote to Production**.                                                          |
