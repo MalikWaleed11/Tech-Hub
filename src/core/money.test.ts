@@ -13,6 +13,9 @@ describe("money", () => {
     expect(formatUsd(40000)).toBe("$400");
     expect(formatUsd(40050)).toBe("$400.50");
     expect(formatUsd(150000, "ar")).toContain("1,500");
+    // "US$" stays in one piece in right-to-left text.
+    expect(formatUsd(40000, "ar")).toContain("US$\u200E");
+    expect(formatUsd(40000)).not.toContain("\u200E");
   });
 
   test("converted amounts are rounded and labelled approximate", () => {

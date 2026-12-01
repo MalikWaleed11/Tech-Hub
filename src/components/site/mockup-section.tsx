@@ -14,7 +14,7 @@ export async function MockupSection() {
       <div className="container-page grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="reveal flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
           <p className="eyebrow">{t("eyebrow")}</p>
-          <h2 id="mockup-title" className="text-4xl">
+          <h2 id="mockup-title" className="max-w-[16ch] text-3xl">
             {t("title")}
           </h2>
           <p className="max-w-[46ch] text-lg text-ink-2">{t("intro", { days: SITE.mockupDays })}</p>

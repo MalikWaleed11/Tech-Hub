@@ -154,15 +154,14 @@ export async function Work() {
                 </BrowserFrame>
               </div>
               <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-2xl" lang="en">
-                    {item.name}
-                  </h3>
-                  <span className="flex items-center gap-2">
-                    <span className="text-sm text-ink-3">{item.kind}</span>
-                    <Badge tone="neutral">{tc("concept")}</Badge>
-                  </span>
-                </div>
+                {/* Labels get their own row so long names never wrap around them. */}
+                <p className="flex items-center gap-2.5 text-sm text-ink-3">
+                  <Badge tone="neutral">{tc("concept")}</Badge>
+                  {item.kind}
+                </p>
+                <h3 className="text-2xl" lang="en">
+                  {item.name}
+                </h3>
                 <p className="text-ink-2">{item.text}</p>
               </div>
             </li>
@@ -273,6 +272,18 @@ export async function Faq() {
           <h2 id="faq-title" className="max-w-[12ch] text-4xl">
             {t("title")}
           </h2>
+          <p className="mt-2 max-w-[34ch] text-ink-2">
+            {t("askText", { hours: SITE.reply.hours, days: SITE.reply.days[locale] })}
+          </p>
+          <a
+            href={SITE.contact.discordUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass({ variant: "secondary", className: "self-start" })}
+          >
+            {t("askCta")}
+            <ExternalIcon size={17} />
+          </a>
         </div>
         {/* Native <details>: accessible, works without JavaScript, and adds nothing to the page's JS. */}
         <div className="border-t border-line">

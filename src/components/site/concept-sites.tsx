@@ -16,7 +16,7 @@ export function BrowserFrame({
   url: string;
   children: ReactNode;
   className?: string;
-  /** A small label at the end of the toolbar, e.g. "Concept". */
+  /** A small label in the toolbar, e.g. "Concept". */
   tag?: ReactNode;
 }) {
   return (
@@ -32,7 +32,14 @@ export function BrowserFrame({
         <i className="size-[max(7px,0.95cqw)] rounded-full bg-[#ff5f57]" />
         <i className="size-[max(7px,0.95cqw)] rounded-full bg-[#febc2e]" />
         <i className="size-[max(7px,0.95cqw)] rounded-full bg-[#28c840]" />
-        <span className="ms-[2cqw] flex h-[62%] max-w-[46%] flex-1 items-center gap-[0.6cqw] truncate rounded-[0.8cqw] bg-white px-[1.4cqw] text-[max(9px,1.15cqw)] font-medium text-[#55606a] ring-1 ring-black/[0.05]">
+        {/* The label sits by the dots, where the phone in the hero scene never covers it. */}
+        {tag ? <span className="ms-[2cqw] shrink-0">{tag}</span> : null}
+        <span
+          className={cn(
+            tag ? "ms-[1.2cqw]" : "ms-[2cqw]",
+            "flex h-[62%] max-w-[46%] flex-1 items-center gap-[0.6cqw] truncate rounded-[0.8cqw] bg-white px-[1.4cqw] text-[max(9px,1.15cqw)] font-medium text-[#55606a] ring-1 ring-black/[0.05]",
+          )}
+        >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -46,7 +53,6 @@ export function BrowserFrame({
           </svg>
           {url}
         </span>
-        {tag ? <span className="ms-auto">{tag}</span> : null}
       </div>
       {children}
     </div>

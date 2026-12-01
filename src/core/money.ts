@@ -17,24 +17,34 @@ export function numberLocale(locale: string): string {
   return locale === "ar" ? "ar-u-nu-latn" : "en-US";
 }
 
+/**
+ * In right-to-left text a "$" after Latin letters drifts to the far side ("$US 400").
+ * A left-to-right mark after it keeps "US$" in one piece.
+ */
+function keepSymbolTogether(text: string, locale: string): string {
+  return locale === "ar" ? text.replace(/[A-Za-z]+\$/g, (m) => `${m}\u200E`) : text;
+}
+
 /** Formats US cents, e.g. 40000 -> "$400" or "$400.50". */
 export function formatUsd(cents: number, locale = "en"): string {
   const whole = cents % 100 === 0;
-  return new Intl.NumberFormat(numberLocale(locale), {
+  const text = new Intl.NumberFormat(numberLocale(locale), {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: whole ? 0 : 2,
   }).format(cents / 100);
+  return keepSymbolTogether(text, locale);
 }
 
 /** Formats a whole amount in any currency, e.g. 1500 SAR -> "SAR 1,500". */
 export function formatCurrency(amount: number, currency: CurrencyCode, locale = "en"): string {
-  return new Intl.NumberFormat(numberLocale(locale), {
+  const text = new Intl.NumberFormat(numberLocale(locale), {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(amount);
+  return keepSymbolTogether(text, locale);
 }
 
 /** Rounds a converted amount to a friendly figure: 2 significant-ish digits, never pretending to be exact. */

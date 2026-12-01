@@ -68,39 +68,53 @@ export default async function StatusPage({ params }: { params: Promise<{ locale:
 
           {/* Progress */}
           {!closed ? (
-            <ol aria-label={t("progressLabel")} className="mt-10 grid grid-cols-3 gap-y-6 sm:grid-cols-6">
-              {STAGES.map((s, i) => (
-                <li key={s} aria-current={i === current ? "step" : undefined} className="flex flex-col gap-2">
-                  <span className="flex items-center">
+            <>
+              {/* Phones: one row of numbered steps, with only the current step named under it. */}
+              <ol aria-label={t("progressLabel")} className="mt-10 grid grid-cols-6 gap-y-6">
+                {STAGES.map((s, i) => (
+                  <li
+                    key={s}
+                    aria-current={i === current ? "step" : undefined}
+                    className="flex flex-col gap-2"
+                  >
+                    <span className="flex items-center">
+                      <span
+                        className={cn(
+                          "grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold",
+                          i < current && "border-ink bg-ink text-bg",
+                          i === current && "border-accent bg-accent text-accent-ink",
+                          i > current && "border-line-strong text-ink-3",
+                        )}
+                      >
+                        {i < current || (i === current && s === "paid_in_full") ? (
+                          <CheckIcon size={14} strokeWidth={3} />
+                        ) : (
+                          i + 1
+                        )}
+                      </span>
+                      {i < STAGES.length - 1 ? (
+                        <span
+                          aria-hidden="true"
+                          className={cn("h-0.5 flex-1", i < current ? "bg-ink" : "bg-line")}
+                        />
+                      ) : null}
+                    </span>
                     <span
                       className={cn(
-                        "grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold",
-                        i < current && "border-ink bg-ink text-bg",
-                        i === current && "border-accent bg-accent text-accent-ink",
-                        i > current && "border-line-strong text-ink-3",
+                        "sr-only pe-2 text-sm sm:not-sr-only",
+                        i === current ? "font-semibold text-ink" : "text-ink-3",
                       )}
                     >
-                      {i < current || (i === current && s === "paid_in_full") ? (
-                        <CheckIcon size={14} strokeWidth={3} />
-                      ) : (
-                        i + 1
-                      )}
+                      {t(`stages.${s}`)}
                     </span>
-                    {i < STAGES.length - 1 ? (
-                      <span
-                        aria-hidden="true"
-                        className={cn("h-0.5 flex-1", i < current ? "bg-ink" : "bg-line")}
-                      />
-                    ) : null}
-                  </span>
-                  <span
-                    className={cn("pe-2 text-sm", i === current ? "font-semibold text-ink" : "text-ink-3")}
-                  >
-                    {t(`stages.${s}`)}
-                  </span>
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
+              <p aria-hidden="true" className="mt-3 text-sm text-ink-2 sm:hidden">
+                {t("stepOf", { n: current + 1, total: STAGES.length })}{" "}
+                <b className="font-semibold text-ink">{t(`stages.${STAGES[current] ?? "new"}`)}</b>
+              </p>
+            </>
           ) : null}
 
           <p

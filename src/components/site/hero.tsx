@@ -56,8 +56,11 @@ export async function Hero() {
         </div>
 
         <figure className="relative mt-[clamp(44px,6vw,80px)]" aria-label={t("sceneLabel")}>
+          {/* The sample site is in English, so the scene keeps its English layout in Arabic too:
+              mirrored, the phone would cover the sample's headline instead of its photo. */}
           <div
-            className="relative me-[clamp(56px,16%,220px)] translate-y-[3%] sm:translate-y-[4%]"
+            dir="ltr"
+            className="relative mr-[clamp(56px,16%,220px)] translate-y-[3%] sm:translate-y-[4%]"
             aria-hidden="true"
           >
             <BrowserFrame
@@ -73,8 +76,9 @@ export async function Hero() {
             </BrowserFrame>
           </div>
           <div
+            dir="ltr"
             aria-hidden="true"
-            className="absolute bottom-[-6%] end-0 w-[clamp(118px,21%,250px)] drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
+            className="absolute bottom-[-6%] right-0 w-[clamp(118px,21%,250px)] drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]"
           >
             <PhoneFrame>
               <EmberMobile />

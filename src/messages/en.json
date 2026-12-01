@@ -141,7 +141,7 @@
     "steps": [
       {
         "day": "Day 1",
-        "title": "We talk",
+        "title": "A quick chat",
         "text": "You tell me about your business and what you want people to do on your site. I confirm the price and send the deposit link."
       },
       {
@@ -169,6 +169,8 @@
   "faq": {
     "eyebrow": "Questions",
     "title": "Questions people ask",
+    "askText": "Can't find your question? Ask me directly. I reply within {hours} hours, {days}.",
+    "askCta": "Message me on Discord",
     "items": [
       {
         "q": "How much will my website cost?",
@@ -243,7 +245,7 @@
   "mockup": {
     "eyebrow": "Free mockup",
     "title": "Not sure yet? Get a free homepage mockup.",
-    "intro": "Tell me about your business and I'll design your new homepage for free, usually within {days} days. If you like it, we talk price. If not, no hard feelings.",
+    "intro": "Tell me about your business and I'll design your new homepage for free, usually within {days} days. If you like it, I'll give you a fixed price. If not, no hard feelings.",
     "bullet1": "You see it before paying anything",
     "bullet2": "I'll be honest about what you actually need",
     "bullet3": "If you go ahead, the price is fixed",
@@ -433,6 +435,7 @@
     "placed": "Placed {date}",
     "privateNote": "This page is private to you. Don't share the link.",
     "progressLabel": "Order progress",
+    "stepOf": "Step {n} of {total}:",
     "stages": {
       "new": "Received",
       "approved": "Approved",

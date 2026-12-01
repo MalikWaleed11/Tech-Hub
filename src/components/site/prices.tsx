@@ -162,7 +162,7 @@ function PriceCard({
           <h3 id={`type-${type.id}`} className="text-xl">
             {type.name[locale]}
           </h3>
-          <p className={cn("text-[0.9375rem]", muted)}>{type.description[locale]}</p>
+          <p className={cn("text-[0.9375rem] lg:min-h-[3lh]", muted)}>{type.description[locale]}</p>
         </div>
         <div className="shrink-0 @[21rem]:text-end">
           <p className={cn("text-sm", featured ? "text-on-deep-2" : "text-ink-3")}>{t("from")}</p>

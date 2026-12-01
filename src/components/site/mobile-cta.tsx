@@ -29,11 +29,13 @@ export function MobileCta({ label, from }: { label: string; from: string }) {
       const el = e.target as HTMLElement;
       setTyping(el.matches("input, textarea, select, [contenteditable]"));
     };
+    const onBlur = () => setTyping(false);
     document.addEventListener("focusin", onFocus);
-    document.addEventListener("focusout", () => setTyping(false));
+    document.addEventListener("focusout", onBlur);
     return () => {
       io.disconnect();
       document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("focusout", onBlur);
     };
   }, []);
 
