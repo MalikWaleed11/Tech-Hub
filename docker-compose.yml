@@ -1,0 +1,12 @@
+# Disposable local database for development. Start it with:  docker compose up -d
+# Data is thrown away with:  docker compose down -v
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: corner_sites
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:
