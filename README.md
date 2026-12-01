@@ -192,7 +192,15 @@ so Claude can push changes there.
       the nightly database backups stay switched off (see J). To change it: **Tech-Hub** → **Settings** →
       **General** → scroll to **Danger Zone** → **Change repository visibility** → **Private**.
       Nothing else needs to change.
+- [ ] **Protect `main`**, so a change only lands when all the automatic checks pass: 1. **Tech-Hub** → **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**. 2. Name it `Protect main` and set **Enforcement status** to **Active**. 3. **Bypass list** → **Add bypass** → **Repository admin**, so you can still fix things in an
+      emergency. 4. **Target branches** → **Add target** → **Include default branch**. 5. Tick **Restrict deletions** and **Block force pushes**. 6. Tick **Require status checks to pass** → **Add checks**, and add these four (type the start of
+      each name): `Lint, types, unit tests`, `Integration tests (real Postgres)`,
+      `Build, end-to-end, accessibility and visual tests`, `Lighthouse budgets`. Also tick **Require
+         branches to be up to date before merging**. 7. **Create**.
 
+      On a free GitHub account this rule works for public repositories. If you make the repository
+      private, GitHub may ask for a paid plan before it enforces rules there; it shows a notice on the
+      ruleset page if so.
 ### B. Vercel (hosting)
 
 - [ ] Go to https://vercel.com/signup and choose **Continue with GitHub**.
