@@ -82,6 +82,19 @@
           }
         }
       }
+    },
+    {
+      "includes": ["**/*.test.ts", "tests/**", "scripts/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
     }
   ]
 }

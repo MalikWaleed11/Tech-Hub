@@ -50,9 +50,3 @@ export const SITE = {
   /** Contact for security reports (security.txt). */
   securityContact: "mailto:malikmahxfv@gmail.com",
 } as const;
-
-export function paypalMeLink(amountCents: number): string | null {
-  if (!SITE.paypalMe) return null;
-  const dollars = (amountCents / 100).toFixed(amountCents % 100 === 0 ? 0 : 2);
-  return `https://paypal.me/${encodeURIComponent(SITE.paypalMe)}/${dollars}USD`;
-}

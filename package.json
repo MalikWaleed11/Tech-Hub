@@ -2,6 +2,7 @@
   "name": "corner-sites",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Corner Sites: website, ordering system and admin for a one-person web design business.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
@@ -22,17 +23,19 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "check:all": "pnpm check && pnpm test:integration && pnpm e2e",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
+    "db:seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed.ts",
     "db:studio": "drizzle-kit studio",
     "db:local": "bash scripts/db-local.sh",
     "email:preview": "email dev --dir src/emails --port 3010",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "vercel-build": "tsx scripts/migrate.ts && next build"
   },
   "dependencies": {
     "@react-email/components": "1.0.12",
     "@vercel/analytics": "2.0.1",
     "@vercel/blob": "2.9.0",
+    "@vercel/functions": "^3.12.0",
     "@vercel/speed-insights": "2.1.1",
     "better-auth": "1.7.29",
     "drizzle-orm": "0.45.4",
@@ -43,6 +46,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "resend": "6.41.0",
+    "server-only": "^0.0.1",
     "uuid": "14.0.3",
     "zod": "4.6.7"
   },
