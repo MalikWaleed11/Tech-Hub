@@ -292,6 +292,8 @@ openssl rand -base64 32
       **New repository secret**, three times: - `BACKUP_DATABASE_URL`: the **direct** connection string. Copy `DATABASE_URL_UNPOOLED` from
       Vercel → Settings → Environment Variables (click the eye icon). - `BACKUP_PASSPHRASE`: a long random passphrase. **Save it in your password manager.** Without it the
       backups cannot be opened, by you or by anyone else. - `DISCORD_WEBHOOK_URL`: the same webhook as above, so a failed backup alerts you.
+- [ ] Backups only run while the repository is **private**, because files stored by a public repository can
+      be downloaded by other GitHub users. On a public repository the backup stops and alerts you on Discord.
 - [ ] Next day: GitHub → **Actions** → **Nightly database backup** should show a green tick.
       You can also start it by hand there with **Run workflow**.
 

@@ -1,6 +1,6 @@
 name: Nightly database backup
 
-# A second safety net on top of Neon's point-in-time restore (7 days on the Launch plan).
+# A second safety net on top of Neon's point-in-time restore (how far back depends on your Neon plan).
 # Each night: dump the database, encrypt it with your passphrase, keep it 30 days as a GitHub artifact.
 # Restore steps: docs/runbooks/restore.md
 
@@ -16,6 +16,17 @@ jobs:
   backup:
     runs-on: ubuntu-24.04
     steps:
+      # Artifacts in a public repository can be downloaded by other GitHub users. Even encrypted,
+      # client data does not belong there, so backups only run while the repository is private.
+      - name: Only keep backups in a private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/${{ github.repository }}" --jq .private)" != "true" ]; then
+            echo "::error::This repository is public, so other people could download the backup files."
+            echo "Make it private: Settings > General > Danger Zone > Change repository visibility."
+            exit 1
+          fi
       - name: Dump the database (pg_dump 17 matches Neon's Postgres version)
         env:
           DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
