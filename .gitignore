@@ -24,6 +24,7 @@ blob-report/
 
 # local database and backups
 .pgdata/
+.pgdata.log
 backups/
 *.dump
 *.sql.gz
