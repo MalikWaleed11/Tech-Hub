@@ -77,3 +77,8 @@ export function env(): Env {
   cached = parsed.data;
   return cached;
 }
+
+/** Tests change environment variables between cases; this forgets the cached copy. */
+export function resetEnvCache() {
+  cached = undefined;
+}

@@ -1,0 +1,45 @@
+name: Nightly database backup
+
+# A second safety net on top of Neon's point-in-time restore (7 days on the Launch plan).
+# Each night: dump the database, encrypt it with your passphrase, keep it 30 days as a GitHub artifact.
+# Restore steps: docs/runbooks/restore.md
+
+on:
+  schedule:
+    - cron: "10 22 * * *" # 01:10 in Riyadh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dump the database (pg_dump 17 matches Neon's Postgres version)
+        env:
+          DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "Set the BACKUP_DATABASE_URL repository secret"; exit 1; }
+          docker run --rm -e DATABASE_URL postgres:17 sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > backup.dump
+          test -s backup.dump
+          ls -lh backup.dump
+      - name: Encrypt it
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$BACKUP_PASSPHRASE" || { echo "Set the BACKUP_PASSPHRASE repository secret"; exit 1; }
+          gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE" -o backup.dump.gpg backup.dump
+          rm backup.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_id }}
+          path: backup.dump.gpg
+          retention-days: 30
+      - name: Tell me on Discord if it failed
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          [ -n "$DISCORD_WEBHOOK_URL" ] && curl -sS -H 'content-type: application/json' \
+            -d '{"content":"⚠ Nightly database backup FAILED. Check GitHub Actions."}' "$DISCORD_WEBHOOK_URL" || true
