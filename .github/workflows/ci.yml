@@ -4,6 +4,14 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Actions → CI → Run workflow, with "update screenshots" ticked, makes new reference screenshots
+  # on GitHub's machines (fonts render slightly differently there) and attaches them to the run.
+  workflow_dispatch:
+    inputs:
+      update_screenshots:
+        description: Make new reference screenshots for the visual tests
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -90,12 +98,23 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm db:migrate
       - run: pnpm build
-      - run: pnpm e2e
+      - if: ${{ !inputs.update_screenshots }}
+        run: pnpm e2e
+      - if: ${{ inputs.update_screenshots }}
+        run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.update_screenshots }}
+        with:
+          name: ci-screenshots
+          path: tests/e2e/visual.spec.ts-snapshots/*-ci.png
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
-          path: playwright-report
+          path: |
+            playwright-report
+            test-results
           retention-days: 7
 
   lighthouse:

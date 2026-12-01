@@ -34,6 +34,8 @@ export function watchErrors(page: Page) {
 
 export async function signIn(page: Page) {
   await page.goto("/admin/sign-in");
+  // Type only once React has taken over the page, as a person would after it finished loading.
+  await page.locator("html[data-hydrated]").waitFor();
   await page.getByLabel("Password").fill(TEST_PASSWORD);
   await page.getByRole("button", { name: "Sign in with test account" }).click();
   await page.waitForURL("**/admin");

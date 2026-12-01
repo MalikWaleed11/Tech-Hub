@@ -179,8 +179,8 @@ export function MobileBar({
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pt-3 backdrop-blur-md transition-transform duration-200 ease-out lg:hidden safe-bottom",
-        typing && "translate-y-full",
+        "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pt-3 backdrop-blur-md transition-[transform,visibility] duration-200 ease-out lg:hidden safe-bottom",
+        typing && "invisible translate-y-full",
       )}
     >
       <div className="flex items-center gap-3">

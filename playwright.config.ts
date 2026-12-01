@@ -12,6 +12,9 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],
   use: { baseURL, trace: "off", screenshot: "only-on-failure" },
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: "disabled" } },
+  // Fonts render slightly differently on GitHub's machines, so CI compares against its own references
+  // (made with the "update screenshots" option of the CI workflow; see the README).
+  snapshotPathTemplate: `{testDir}/{testFileName}-snapshots/{arg}-{projectName}-{platform}${process.env.CI ? "-ci" : ""}{ext}`,
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 } } },

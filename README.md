@@ -380,6 +380,12 @@ Every push runs the checks in GitHub Actions (`.github/workflows/ci.yml`). The s
 | `pnpm e2e`              | Real browser tests on phone and laptop sizes: ordering, keyboard use, accessibility scans and screenshots. Needs a build. |
 | `pnpm e2e:update`       | Accepts intentional design changes in the screenshot tests.                                                               |
 
+GitHub keeps its own reference screenshots (the `*-ci.png` files), because fonts render slightly
+differently on its machines. After an intentional design change: GitHub → **Actions** → **CI** →
+**Run workflow** → tick **Make new reference screenshots** → **Run workflow**. When it finishes, download
+`ci-screenshots` from the run's page and put the images in `tests/e2e/visual.spec.ts-snapshots/`, or ask
+Claude to do it.
+
 Before a commit, the formatter and linter run automatically, and commit messages must start with a type
 such as `feat:`, `fix:` or `docs:`.
 

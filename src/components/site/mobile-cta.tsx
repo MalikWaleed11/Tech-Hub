@@ -45,8 +45,9 @@ export function MobileCta({ label, from }: { label: string; from: string }) {
       <div aria-hidden="true" className="h-20 md:hidden" />
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pt-3 backdrop-blur-md transition-transform duration-300 ease-out md:hidden safe-bottom",
-          visible ? "translate-y-0" : "pointer-events-none translate-y-full",
+          "fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-4 pt-3 backdrop-blur-md transition-[transform,visibility] duration-300 ease-out md:hidden safe-bottom",
+          // Hidden means hidden: off-screen and invisible, so it is never a tap target or read out.
+          visible ? "translate-y-0" : "pointer-events-none invisible translate-y-full",
         )}
         aria-hidden={!visible}
       >

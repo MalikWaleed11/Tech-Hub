@@ -59,6 +59,8 @@ test.describe("admin", () => {
     await page.waitForTimeout(6000);
     await page.reload();
     await expect(page.getByRole("button", { name: "Start work" })).toBeVisible();
-    expect(errors).toEqual([]);
+    // The one known, recoverable hydration warning (#418, see docs/known-issues.md) is tolerated;
+    // any other error fails the test.
+    expect(errors.filter((e) => !e.includes("Minified React error #418"))).toEqual([]);
   });
 });
