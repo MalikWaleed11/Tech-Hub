@@ -29,7 +29,8 @@ for (const theme of themes) {
     });
     const page = await ctx.newPage();
     for (const p of paths) {
-      await page.goto(base + p, { waitUntil: "networkidle" });
+      await page.goto(base + p, { waitUntil: "load" });
+      await page.waitForTimeout(800);
       await page.evaluate(() => document.fonts.ready);
       const name = `${p.replace(/^\//, "").replace(/[/?=&]/g, "_") || "home"}-${width}-${theme}.png`;
       await page.screenshot({ path: `${outDir}/${name}`, fullPage });

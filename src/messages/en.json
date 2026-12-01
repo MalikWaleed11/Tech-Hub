@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Corner Sites",
     "title": "Corner Sites · Websites for small businesses",
-    "description": "I design and build fast websites for restaurants, salons, clinics, gyms and shops. Fixed prices, and you see the design before you pay."
+    "description": "I design and build fast websites for restaurants, salons, clinics, gyms and shops. Fixed prices, paid through PayPal, and you deal with me directly."
   },
   "common": {
     "close": "Close",
@@ -14,6 +14,280 @@
     "optional": "(optional)",
     "loading": "Loading…",
     "toDark": "Switch to dark theme",
-    "toLight": "Switch to light theme"
+    "toLight": "Switch to light theme",
+    "concept": "Concept",
+    "skip": "Skip to content",
+    "langName": "English",
+    "otherLang": "عربي",
+    "otherLangLabel": "اقرأ هذا الموقع بالعربية",
+    "arSuggest": "هذا الموقع متوفر بالعربية",
+    "arSuggestCta": "انتقل إلى العربية",
+    "errorRequired": "This is required.",
+    "errorDiscord": "That doesn't look like a Discord username. It's 2 to 32 letters, numbers, dots or underscores.",
+    "errorWhatsapp": "Add the number with its country code, like +966 50 123 4567.",
+    "errorEmail": "That email address looks incomplete. Check for a typo.",
+    "errorBusiness": "Add your business name so I know who the site is for.",
+    "errorNetwork": "Your connection dropped before I got your request. Nothing was saved. Check your connection and try again.",
+    "errorServer": "Something on my side failed and your request wasn't saved. Try again in a minute. If it keeps happening, message me on Discord: {discord}.",
+    "errorRateLimit": "That's a lot of requests in a short time. Wait a few minutes and try again.",
+    "errorBot": "I couldn't confirm you're a person. Refresh the page and try again."
+  },
+  "nav": {
+    "label": "Main",
+    "work": "Work",
+    "prices": "Prices",
+    "process": "How it works",
+    "faq": "Questions",
+    "order": "Start your order",
+    "orderShort": "Order",
+    "menu": "Menu",
+    "home": "Corner Sites home"
+  },
+  "hero": {
+    "eyebrow": "Independent web designer · Saudi Arabia",
+    "title": "I make websites for small businesses.",
+    "pitch": "Restaurants, salons, clinics, gyms and shops. If you have customers but no proper website, or one that's slow and painful on a phone, I'll build you a better one. Fixed price, and you deal with me directly the whole way.",
+    "cta": "Start your order",
+    "secondary": "Or get a free homepage mockup first",
+    "assure1": "Price fixed before I start",
+    "assure2": "Nothing to pay until I approve your order",
+    "assure3": "Half at the start, half at launch",
+    "sceneLabel": "A concept website for a restaurant, shown on a laptop and a phone"
+  },
+  "promises": {
+    "title": "What you can count on",
+    "items": [
+      {
+        "title": "One fixed price",
+        "text": "You see the full price before you order. It doesn't grow halfway through."
+      },
+      {
+        "title": "You talk to me",
+        "text": "No sales team, no account manager. The person you message is the person building your site."
+      },
+      {
+        "title": "Made for phones",
+        "text": "Most of your customers will visit on a phone, so I design for phones first."
+      },
+      {
+        "title": "It's yours",
+        "text": "The domain and the site belong to you. If you ever leave, I hand everything over."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "It's just me. No agency.",
+    "p1": "Corner Sites is one person: me. I design and build every site myself, so nothing gets lost between a salesperson, a designer and a developer. You message me and you talk to me.",
+    "p2": "I keep it simple. You get a fixed price before I start, you can see a free homepage mockup before you pay anything, and your site loads fast and works on every phone.",
+    "p3": "Not sure what you need? Ask. I'll tell you honestly, even if the answer is that a one-page site is enough."
+  },
+  "work": {
+    "eyebrow": "Work",
+    "title": "Some of my designs",
+    "intro": "These are concept sites I made to show how I work. Real client projects will appear here once they're live.",
+    "real": "Client project",
+    "viewCase": "Read the case study",
+    "items": [
+      {
+        "name": "Ember & Salt",
+        "kind": "Restaurant",
+        "text": "Menu, table booking and WhatsApp ordering on one fast page."
+      },
+      {
+        "name": "Bright Smile Dental",
+        "kind": "Clinic",
+        "text": "Online appointment requests and a clear list of treatments and prices."
+      },
+      {
+        "name": "Iron Yard Gym",
+        "kind": "Fitness",
+        "text": "Class timetable, membership prices and a free-trial sign-up."
+      }
+    ]
+  },
+  "prices": {
+    "eyebrow": "Prices",
+    "title": "Prices you can plan around",
+    "intro": "Every price is fixed and agreed before I start. Pick the closest match and add what you need. Want something that isn't here? Message me and I'll give you a fixed price.",
+    "groupsLabel": "Website types",
+    "from": "From",
+    "days": "Ready in about {days} days",
+    "choose": "Choose this",
+    "chooseLabel": "Choose {name}",
+    "recommended": "Most businesses",
+    "includes": "Includes {items}",
+    "extrasTitle": "Extras",
+    "extrasIntro": "Add any of these to your order. Tap the info icon for a plain explanation.",
+    "extraPage": "Extra page",
+    "each": "{price} each",
+    "perMonth": "{price} / month",
+    "whatIs": "What is “{name}”?",
+    "careNote": "Starts after launch. Not part of the order total.",
+    "currencyNote": "Prices in other currencies are approximate and update daily. You always pay in US dollars through PayPal.",
+    "ratesBy": "Rates by",
+    "ratesFallback": "Live rates are unavailable right now, so these use rates from {date}."
+  },
+  "currency": {
+    "label": "Show prices in",
+    "approx": "≈ {amount}",
+    "usdAlways": "You pay in US dollars"
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "How a project goes",
+    "intro": "This is a typical business website. Smaller sites go faster.",
+    "steps": [
+      {
+        "day": "Day 1",
+        "title": "We talk",
+        "text": "You tell me about your business and what you want people to do on your site. I confirm the price and send the deposit link."
+      },
+      {
+        "day": "Day 3",
+        "title": "First design",
+        "text": "I send you the homepage design. You tell me what you like and what to change."
+      },
+      {
+        "day": "Day 10",
+        "title": "I build it",
+        "text": "I build every page and test it on phones and laptops. You can follow along on your status page."
+      },
+      {
+        "day": "Day 14",
+        "title": "It goes live",
+        "text": "Your site launches, you pay the second half, and I show you how to update it yourself."
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Clients",
+    "title": "What clients say",
+    "stars": "{rating} out of 5"
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Questions people ask",
+    "items": [
+      {
+        "q": "How much will my website cost?",
+        "a": "It depends on what you need, but the price is always fixed before I start. A one-page site starts at {from}. Build your order on this site to see the exact total, including extras, before you send anything."
+      },
+      {
+        "q": "How do I know I can trust you?",
+        "a": "You can ask for a free homepage mockup before paying anything, so you see my work for your business first. When you order, you pay nothing until I've reviewed and approved it, then only half. The second half comes after your site is live."
+      },
+      {
+        "q": "What if I don't like the design?",
+        "a": "The first design comes with {rounds} rounds of changes, so you'll get to something you're happy with. If you cancel before I start working, I refund the deposit in full."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "From about 3 days for an event page to 3 weeks for an online store. Each price shows its usual time. Rush delivery cuts the time in half."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "Through PayPal, in US dollars. PayPal converts from your own currency. Half after I approve your order, half when your site goes live."
+      },
+      {
+        "q": "Do I own the website?",
+        "a": "Yes. The domain and the site are yours. If you ever want to move on, I hand everything over."
+      },
+      {
+        "q": "Do I need to write the text?",
+        "a": "No. Send me the basics and I can write it for you (it's one of the extras), or you write it and I'll tidy it up."
+      },
+      {
+        "q": "Can my site be in Arabic and English?",
+        "a": "Yes. Add the second language extra and every page comes in both, with Arabic laid out right to left properly."
+      },
+      {
+        "q": "What if I need changes later?",
+        "a": "Small updates are included in the care plan. Without it, I quote each change before doing it."
+      },
+      {
+        "q": "Can I get something that isn't listed?",
+        "a": "Yes. Message me on Discord with what you need and I'll give you a fixed price."
+      }
+    ]
+  },
+  "closer": {
+    "title": "Got a business that needs a website?",
+    "text": "Build your order in two minutes. Nothing is charged until I approve it.",
+    "cta": "Start your order",
+    "secondary": "Message me on Discord"
+  },
+  "footer": {
+    "tagline": "Websites for small businesses, designed and built by one person.",
+    "contact": "Contact",
+    "discord": "Discord",
+    "email": "Email",
+    "site": "Site",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "mockup": "Free mockup",
+    "theme": "Theme",
+    "themeSystem": "Match my device",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "rights": "© {year} Corner Sites",
+    "replies": "I reply within {hours} hours, {days}."
+  },
+  "mobileCta": {
+    "label": "Start your order",
+    "from": "From {price}"
+  },
+  "mockup": {
+    "eyebrow": "Free mockup",
+    "title": "Not sure yet? Get a free homepage mockup.",
+    "intro": "Tell me about your business and I'll design your new homepage for free, usually within {days} days. If you like it, we talk price. If not, no hard feelings.",
+    "bullet1": "You see it before paying anything",
+    "bullet2": "I'll be honest about what you actually need",
+    "bullet3": "If you go ahead, the price is fixed",
+    "direct": "Prefer to message me directly?",
+    "name": "Your name",
+    "business": "Business name",
+    "businessType": "Type of business",
+    "types": {
+      "restaurant": "Restaurant or café",
+      "clinic": "Clinic",
+      "salon": "Salon or barber",
+      "gym": "Gym or studio",
+      "shop": "Shop",
+      "other": "Something else"
+    },
+    "need": "What do you need?",
+    "needs": {
+      "new": "A new website",
+      "redesign": "A redesign",
+      "unsure": "Not sure yet"
+    },
+    "plan": "Website you're interested in",
+    "planUnsure": "Not sure yet",
+    "currentWebsite": "Current website or Instagram",
+    "currentWebsiteHint": "So I can see your brand and what you have today.",
+    "message": "Anything else?",
+    "messagePlaceholder": "What you'd like customers to do, colours you like, sites you admire…",
+    "submit": "Send my request",
+    "submitting": "Sending…",
+    "reassure": "Free, with nothing to pay later unless you decide to order.",
+    "successTitle": "Got it. Your request is {ref}.",
+    "successText": "I'll design your homepage and send it to you on {channel}, usually within {days} days. I reply within {hours} hours, {replyDays}.",
+    "successAnother": "Send another request"
+  },
+  "contactFields": {
+    "replyVia": "Where should I reply?",
+    "discord": "Discord",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "discordLabel": "Your Discord username",
+    "whatsappLabel": "Your WhatsApp number",
+    "emailLabel": "Your email",
+    "discordPlaceholder": "yourname",
+    "whatsappPlaceholder": "+966 50 123 4567",
+    "emailPlaceholder": "you@example.com",
+    "whatsappHint": "Include your country code."
   }
 }

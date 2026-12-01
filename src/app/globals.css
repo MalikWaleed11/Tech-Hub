@@ -59,6 +59,8 @@
     --shadow-3:
       0 2px 4px rgb(0 0 0 / 0.08), 0 14px 28px -6px rgb(0 0 0 / 0.18), 0 48px 96px -24px rgb(0 0 0 / 0.45);
     --highlight: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
+    /* The recommended price card is black in light mode; in dark mode it needs an accent edge to stand out. */
+    --featured-ring: light-dark(transparent, color-mix(in oklab, var(--accent) 70%, transparent));
 
     /* Layout */
     --gutter: clamp(16px, 5vw, 56px);
@@ -380,5 +382,22 @@
   }
   .skeleton {
     animation: none;
+  }
+}
+
+/* Subtle scroll reveals where the browser supports scroll-driven animations; otherwise content just shows. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
   }
 }

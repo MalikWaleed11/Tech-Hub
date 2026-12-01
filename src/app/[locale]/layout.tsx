@@ -37,7 +37,7 @@ export async function generateMetadata({
 }
 
 /** Message namespaces that client components need. Everything else stays on the server. */
-const CLIENT_NAMESPACES = ["common", "order", "mockup", "currency", "status"] as const;
+const CLIENT_NAMESPACES = ["common", "order", "mockup", "currency", "status", "contactFields"] as const;
 
 export default async function LocaleLayout({
   children,
