@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "siteName": "Corner Sites",
+    "title": "Corner Sites · Websites for small businesses",
+    "description": "I design and build fast websites for restaurants, salons, clinics, gyms and shops. Fixed prices, and you see the design before you pay."
+  },
+  "common": {
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "copy": "Copy",
+    "copied": "Copied",
+    "back": "Back",
+    "next": "Continue",
+    "optional": "(optional)",
+    "loading": "Loading…",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  }
+}

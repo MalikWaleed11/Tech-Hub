@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/*
+  Corner Sites design tokens.
+  Every colour is defined once with light-dark(), so dark mode is designed rather than inverted.
+  The page follows the system setting; <html data-theme="light|dark"> overrides it (see ThemeScript).
+  Use logical properties only (margin-inline, padding-block, inset-inline-start ...) so Arabic mirrors for free.
+*/
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Surfaces */
+    --bg: light-dark(#ffffff, #111110);
+    --band: light-dark(#f5f3ee, #161614);
+    --surface: light-dark(#ffffff, #1b1b19);
+    --raised: light-dark(#ffffff, #23231f);
+    --sunken: light-dark(#efede6, #0c0c0b);
+
+    /* Text */
+    --ink: light-dark(#141414, #f1efe9);
+    --ink-2: light-dark(#4d4b46, #c2beb4);
+    --ink-3: light-dark(#6b6862, #9d998f);
+
+    /* Lines: --line is decorative, --line-strong meets 3:1 for form controls */
+    --line: light-dark(#e4e1d9, #2d2c28);
+    --line-strong: light-dark(#8c887f, #6e6a62);
+
+    /* The one action colour */
+    --accent: #2448ff;
+    --accent-hover: light-dark(#1735d9, #4566ff);
+    --accent-ink: #ffffff;
+    --accent-text: light-dark(#2448ff, #95a5ff);
+    --accent-soft: light-dark(#eef1ff, #191e3b);
+    --focus: light-dark(#2448ff, #95a5ff);
+
+    /* Near-black bands (hero, process, footer) */
+    --deep: light-dark(#141414, #0a0a09);
+    --deep-2: light-dark(#1d1d1c, #141413);
+    --on-deep: #f1efe9;
+    --on-deep-2: #b9b6ad;
+    --on-deep-line: #34332f;
+
+    /* Status */
+    --danger: light-dark(#b3261e, #ff8f85);
+    --danger-soft: light-dark(#fdeceb, #3a1613);
+    --success: light-dark(#17703f, #72d6a0);
+    --success-soft: light-dark(#e6f4ec, #0f2a1b);
+    --warning: light-dark(#8a5300, #f3c46f);
+    --warning-soft: light-dark(#fdf3e0, #33260c);
+
+    /* Elevation: layered, soft, colour-aware */
+    --shadow-1: 0 1px 2px light-dark(rgb(20 20 20 / 0.06), rgb(0 0 0 / 0.5));
+    --shadow-2:
+      0 1px 2px light-dark(rgb(20 20 20 / 0.05), rgb(0 0 0 / 0.45)),
+      0 4px 10px -2px light-dark(rgb(20 20 20 / 0.06), rgb(0 0 0 / 0.4)),
+      0 16px 32px -12px light-dark(rgb(20 20 20 / 0.1), rgb(0 0 0 / 0.5));
+    --shadow-3:
+      0 2px 4px rgb(0 0 0 / 0.08), 0 14px 28px -6px rgb(0 0 0 / 0.18), 0 48px 96px -24px rgb(0 0 0 / 0.45);
+    --highlight: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
+
+    /* Layout */
+    --gutter: clamp(16px, 5vw, 56px);
+    --section: clamp(64px, 9vw, 128px);
+    --header-h: 64px;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Type scale: fluid, roughly 1.2 on phones to 1.333 on desktop */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-sm--line-height: 1.5;
+  --text-base: clamp(1rem, 0.975rem + 0.12vw, 1.0625rem);
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lg--line-height: 1.55;
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl--line-height: 1.3;
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-2xl--line-height: 1.15;
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.8vw, 2.875rem);
+  --text-3xl--line-height: 1.08;
+  --text-4xl: clamp(2.25rem, 1.6rem + 3vw, 3.875rem);
+  --text-4xl--line-height: 1.04;
+  --text-5xl: clamp(2.625rem, 1.5rem + 5.2vw, 5.75rem);
+  --text-5xl--line-height: 1;
+
+  /* Radius: squarer corners */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 22px;
+  --radius-full: 9999px;
+
+  /* Motion: 150 to 300 ms, ease-out, and a spring for sheets */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19.4%,
+    1.067,
+    1.089 24.6%,
+    1.093 26.3%,
+    1.082 30.2%,
+    1.016 39.7%,
+    0.998 45.1%,
+    0.995 50.3%,
+    1.001 63.4%,
+    1
+  );
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-out) both;
+  --animate-rise: rise var(--duration-slow) var(--ease-out) both;
+  --animate-sheet-up: sheet-up 420ms var(--ease-spring) both;
+  --animate-sheet-down: sheet-down var(--duration-base) var(--ease-in-out) both;
+  --animate-pop-in: pop-in var(--duration-base) var(--ease-out) both;
+  --animate-accordion-down: accordion-down var(--duration-slow) var(--ease-out);
+  --animate-accordion-up: accordion-up var(--duration-base) var(--ease-out);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes sheet-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-focus: var(--focus);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-2: var(--on-deep-2);
+  --color-on-deep-line: var(--on-deep-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    min-width: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-block-start: calc(var(--header-h) + 24px);
+    background: var(--bg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  :lang(ar) body {
+    font-family: var(--font-arabic);
+    line-height: 1.75;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    font-stretch: 104%;
+  }
+  /* Never letter-space Arabic: it breaks the joins between letters */
+  :lang(ar) :is(h1, h2, h3, h4) {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+  img,
+  svg {
+    display: block;
+  }
+}
+
+@layer components {
+  .container-page {
+    inline-size: 100%;
+    max-inline-size: 1240px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: var(--section);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-3);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--sunken) 0%,
+      color-mix(in oklab, var(--sunken), var(--bg) 60%) 50%,
+      var(--sunken) 100%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-sm);
+  }
+  .rule {
+    border-block-start: 1px solid var(--line);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .safe-bottom {
+    padding-block-end: max(16px, env(safe-area-inset-bottom));
+  }
+  .flip-rtl:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+/* Every animation has a no-motion equivalent */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
