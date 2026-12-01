@@ -2,7 +2,11 @@
 
 You have two safety nets. Use the first one whenever you can.
 
-## 1. Neon point-in-time restore (any moment in the last 7 days)
+## 1. Neon point-in-time restore (any moment inside your plan's restore window)
+
+How far back you can go depends on your Neon plan: on the Free plan it is a few hours, on paid plans
+it can be set to days. Check yours in the Neon console under **Settings** (look for the restore or
+history window) before you need it.
 
 Best for "I deleted something by mistake an hour ago" or "the data looks wrong since yesterday".
 
@@ -16,7 +20,7 @@ Best for "I deleted something by mistake an hour ago" or "the data looks wrong s
 
 ## 2. Nightly encrypted backups (last 30 nights, kept on GitHub)
 
-Use this if the Neon project itself is gone, or you need something older than 7 days.
+Use this if the Neon project itself is gone, or you need something older than Neon's restore window.
 
 1. GitHub → your repository → **Actions** → **Nightly database backup** → pick a night → download the
    `backup-…` artifact and unzip it. You get `backup.dump.gpg`.

@@ -29,7 +29,7 @@
     "db:local": "bash scripts/db-local.sh",
     "email:preview": "email dev --dir src/emails --port 3010",
     "prepare": "husky || true",
-    "vercel-build": "tsx scripts/migrate.ts && next build"
+    "vercel-build": "tsx --conditions=react-server scripts/check-env.ts && tsx scripts/migrate.ts && next build"
   },
   "dependencies": {
     "@react-email/components": "1.0.12",

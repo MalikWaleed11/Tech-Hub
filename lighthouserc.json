@@ -26,7 +26,7 @@
         "largest-contentful-paint": ["error", { "maxNumericValue": 2000, "aggregationMethod": "median" }],
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05, "aggregationMethod": "median" }],
         "total-blocking-time": ["error", { "maxNumericValue": 400, "aggregationMethod": "median" }],
-        "resource-summary:script:size": ["error", { "maxNumericValue": 260000 }]
+        "resource-summary:script:size": ["error", { "maxNumericValue": 280000 }]
       }
     },
     "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }

@@ -1,22 +1,14 @@
 import "server-only";
-import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { randomInt, timingSafeEqual } from "node:crypto";
 import { PRICING } from "@/config/pricing";
 import { env } from "./env";
+import { deriveStatusToken, sha256 } from "./status-token";
 
-export function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
-}
+export { sha256 };
 
-/**
- * The secret part of a client's status link. Derived from the order id with HMAC, so it never needs storing:
- * the database keeps only its SHA-256 hash for lookups, and the admin can always regenerate the link.
- * 32 base64url characters = 192 bits, impossible to guess.
- */
+/** The secret part of a client's status link (see status-token.ts). */
 export function statusTokenFor(orderId: string): string {
-  return createHmac("sha256", env().STATUS_LINK_SECRET)
-    .update(`status:${orderId}`)
-    .digest("base64url")
-    .slice(0, 32);
+  return deriveStatusToken(env().STATUS_LINK_SECRET, orderId);
 }
 
 export function statusLinkFor(orderId: string, locale: "en" | "ar" = "en"): string {
