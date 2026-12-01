@@ -145,7 +145,7 @@ export async function Work() {
           </ul>
         ) : null}
 
-        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-12 md:grid-cols-3 lg:gap-x-8">
           {items.map((item, i) => (
             <li key={item.name} className="reveal flex flex-col gap-5">
               <div className="relative" aria-hidden="true">
@@ -159,7 +159,7 @@ export async function Work() {
                   <Badge tone="neutral">{tc("concept")}</Badge>
                   {item.kind}
                 </p>
-                <h3 className="text-2xl" lang="en">
+                <h3 className="text-xl lg:text-2xl" lang="en">
                   {item.name}
                 </h3>
                 <p className="text-ink-2">{item.text}</p>
@@ -313,14 +313,14 @@ export async function Closer() {
   const t = await getTranslations("closer");
   return (
     <section aria-labelledby="closer-title" className="bg-accent text-accent-ink">
-      <div className="container-page flex flex-col gap-8 py-[clamp(56px,8vw,104px)] lg:flex-row lg:items-end lg:justify-between">
+      <div className="container-page flex flex-col gap-8 py-[clamp(56px,8vw,104px)] xl:flex-row xl:items-end xl:justify-between">
         <div className="flex max-w-[36rem] flex-col gap-4">
           <h2 id="closer-title" className="text-4xl">
             {t("title")}
           </h2>
           <p className="text-lg text-white/85">{t("text")}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <Link href="/order/website" className={buttonClass({ variant: "inverse", size: "lg" })}>
             {t("cta")}
             <ArrowRightIcon size={19} className="flip-rtl" />

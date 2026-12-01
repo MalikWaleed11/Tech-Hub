@@ -21,7 +21,7 @@ export function MobileMenu({
     <>
       <button
         type="button"
-        className="grid size-11 place-items-center rounded-md text-on-deep hover:bg-white/10 md:hidden"
+        className="grid size-11 place-items-center rounded-md text-on-deep hover:bg-white/10 lg:hidden"
         aria-label={labels.menu}
         aria-haspopup="dialog"
         onClick={() => ref.current?.showModal()}

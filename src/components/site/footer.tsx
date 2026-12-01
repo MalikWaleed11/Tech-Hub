@@ -11,11 +11,13 @@ export async function SiteFooter() {
   const tn = await getTranslations("nav");
   const tc = await getTranslations("common");
   const locale = (await getLocale()) as Locale;
+  // Section links stay in the visitor's language: /#prices on the English site, /ar#prices on the Arabic one.
+  const home = locale === "ar" ? "/ar" : "/";
   const linkClass =
-    "inline-flex min-h-11 items-center text-on-deep-2 transition-colors hover:text-on-deep md:min-h-9";
+    "inline-flex min-h-11 items-center self-start text-on-deep-2 transition-colors hover:text-on-deep md:min-h-9";
   return (
     <footer className="bg-deep text-on-deep">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Wordmark />
           <p className="max-w-[34ch] text-sm text-on-deep-2">{t("tagline")}</p>
@@ -33,22 +35,26 @@ export async function SiteFooter() {
               {SITE.contact.discordUsername}
             </span>
           </a>
-          <a className={linkClass} href={`mailto:${SITE.contact.email}`} dir="ltr">
+          <a
+            className={`${linkClass} [overflow-wrap:anywhere]`}
+            href={`mailto:${SITE.contact.email}`}
+            dir="ltr"
+          >
             {SITE.contact.email}
           </a>
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <h2 className="mb-1 font-sans text-sm font-semibold tracking-normal text-on-deep">{t("site")}</h2>
-          <a className={linkClass} href="/#prices">
+          <a className={linkClass} href={`${home}#prices`}>
             {tn("prices")}
           </a>
           <Link className={linkClass} href="/order/website">
             {tn("order")}
           </Link>
-          <a className={linkClass} href="/#mockup">
+          <a className={linkClass} href={`${home}#mockup`}>
             {t("mockup")}
           </a>
-          <a className={linkClass} href="/#faq">
+          <a className={linkClass} href={`${home}#faq`}>
             {tn("faq")}
           </a>
         </div>

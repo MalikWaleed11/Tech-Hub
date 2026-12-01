@@ -66,7 +66,7 @@ export async function Prices({ rates }: { rates: RateTable }) {
 
         <PriceTabs tabs={tabs} defaultTab="business" label={t("groupsLabel")} />
 
-        <div className="mt-[clamp(48px,7vw,88px)] grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+        <div className="mt-[clamp(48px,7vw,88px)] grid gap-x-16 gap-y-6 xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
           <div className="flex flex-col gap-3">
             <h3 className="text-3xl">{t("extrasTitle")}</h3>
             <p className="max-w-[40ch] text-ink-2">{t("extrasIntro")}</p>

@@ -28,12 +28,12 @@ export async function SiteHeader({ onHome = true }: { onHome?: boolean }) {
         <Link href="/" aria-label={t("nav.home")} className="-ms-1 rounded-md px-1 py-2">
           <Wordmark />
         </Link>
-        <nav aria-label={t("nav.label")} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={t("nav.label")} className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-11 items-center rounded-md px-3 text-[0.9375rem] font-medium text-on-deep-2 transition-colors hover:text-on-deep"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-[0.9375rem] font-medium text-on-deep-2 transition-colors hover:text-on-deep"
             >
               {l.label}
             </a>
