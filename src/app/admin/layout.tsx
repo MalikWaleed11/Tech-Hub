@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { HydrationMark } from "@/components/site/hydration-mark";
 import { themeScript } from "@/components/site/theme";
-import { TooltipProvider } from "@/components/ui/overlay";
-import { Toaster } from "@/components/ui/toast";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
@@ -30,6 +31,7 @@ export default function AdminRootLayout({ children }: { children: ReactNode }) {
         <TooltipProvider delayDuration={250}>
           {children}
           <Toaster />
+          <HydrationMark />
         </TooltipProvider>
       </body>
     </html>

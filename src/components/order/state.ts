@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { type Channel, normalizeContact, normalizeEmail } from "@/core/order-input";
+import { type Channel, normalizeContact, normalizeEmail } from "@/core/contact";
 import { type Details, emptyDetails } from "@/core/order-summary";
 import type { Selection } from "@/core/pricing";
 

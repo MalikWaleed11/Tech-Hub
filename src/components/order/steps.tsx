@@ -5,11 +5,13 @@ import { RadioGroup as RRadio } from "radix-ui";
 import type { ReactNode } from "react";
 import { ContactFields } from "@/components/site/contact-fields";
 import { InlineLocal, LocalPrice } from "@/components/site/currency";
-import { Checkbox, RadioCard, Switch } from "@/components/ui/choice";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/display";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { CheckIcon, ClockIcon, MinusIcon, PlusIcon, SparkIcon } from "@/components/ui/icons";
-import { Toggletip } from "@/components/ui/overlay";
+import { RadioCard, selectOnArrow } from "@/components/ui/radio";
+import { Switch } from "@/components/ui/switch";
+import { Toggletip } from "@/components/ui/toggletip";
 import {
   ADDONS,
   type AddonId,
@@ -60,6 +62,7 @@ export function StepWebsite({
   const locale = useLocale() as "en" | "ar";
   return (
     <RRadio.Root
+      onKeyDown={selectOnArrow}
       value={selection.type}
       onValueChange={(v) => onType(v as WebsiteTypeId)}
       aria-labelledby="step-title"
@@ -469,8 +472,8 @@ function ReviewRow({
   return (
     <div className="flex flex-col gap-2 p-5 sm:flex-row sm:gap-6">
       <dt className="w-32 shrink-0 text-sm font-semibold text-ink-3">{label}</dt>
-      <dd className="flex-1">{children}</dd>
-      <div className="sm:-my-2">
+      <dd className="flex flex-1 flex-col gap-2 sm:flex-row sm:justify-between sm:gap-6">
+        <div>{children}</div>
         <button
           type="button"
           onClick={onEdit}
@@ -479,7 +482,7 @@ function ReviewRow({
         >
           {edit}
         </button>
-      </div>
+      </dd>
     </div>
   );
 }

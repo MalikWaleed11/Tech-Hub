@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { buttonClass } from "@/components/ui/button";
 import { Badge } from "@/components/ui/display";
 import { CheckIcon, ClockIcon } from "@/components/ui/icons";
-import { Toggletip } from "@/components/ui/overlay";
+import { Toggletip } from "@/components/ui/toggletip";
 import { FALLBACK_RATES_DATE, type RateTable } from "@/config/currencies";
 import {
   ADDONS,
@@ -53,7 +53,7 @@ export async function Prices({ rates }: { rates: RateTable }) {
   });
 
   return (
-    <section id="prices" aria-labelledby="prices-title" className="section border-t border-line">
+    <section id="prices" aria-labelledby="prices-title" className="section defer-render border-t border-line">
       <TrackView event="viewed_prices" />
       <div className="container-page">
         <SectionHead

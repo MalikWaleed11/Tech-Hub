@@ -115,7 +115,7 @@
     "from": "From",
     "days": "Ready in about {days} days",
     "choose": "Choose this",
-    "chooseLabel": "Choose {name}",
+    "chooseLabel": "Choose this: {name}",
     "recommended": "Most businesses",
     "includes": "Includes {items}",
     "extrasTitle": "Extras",

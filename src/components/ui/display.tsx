@@ -136,9 +136,10 @@ export function Stepper({
               >
                 {done ? <CheckIcon size={14} strokeWidth={3} /> : i + 1}
               </span>
+              {/* Visible from tablet up; on phones it stays available to screen readers. */}
               <span
                 className={cn(
-                  "hidden text-sm font-semibold md:inline",
+                  "sr-only text-sm font-semibold md:not-sr-only",
                   active ? "text-ink" : done ? "text-ink-2" : "text-ink-3",
                 )}
               >
@@ -153,7 +154,6 @@ export function Stepper({
               className={cn("flex items-center gap-2", i < steps.length - 1 && "flex-1")}
             >
               {done && renderLink ? renderLink(step, content) : content}
-              <span className={cn("sr-only md:hidden")}>{step.label}</span>
               {i < steps.length - 1 ? (
                 <span
                   aria-hidden="true"

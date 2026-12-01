@@ -44,8 +44,8 @@ export async function generateMetadata({
   };
 }
 
-/** Message namespaces that client components need. Everything else stays on the server. */
-const CLIENT_NAMESPACES = ["common", "order", "mockup", "currency", "status", "contactFields"] as const;
+/** Text every page's client components need. Pages add their own groups with <ClientMessages>. */
+const CLIENT_NAMESPACES = ["common"] as const;
 
 export default async function LocaleLayout({
   children,
@@ -77,9 +77,13 @@ export default async function LocaleLayout({
             {children}
           </Providers>
         </NextIntlClientProvider>
-        {/* Cookie-free analytics and real-visitor speed measurements. They only send data on Vercel. */}
-        <Analytics />
-        <SpeedInsights />
+        {/* Cookie-free analytics and real-visitor speed measurements. Only loaded on Vercel, where they exist. */}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

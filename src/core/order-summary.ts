@@ -1,7 +1,7 @@
 /** Plain-text order summary, shared by the order form (copy buttons) and the server (fallback alerts). */
 import { ADDONS, CARE_PLAN, WEBSITE_TYPES } from "@/config/pricing";
+import type { Channel } from "./contact";
 import { formatUsd } from "./money";
-import type { Channel } from "./order-input";
 import type { Quote } from "./pricing";
 
 export interface Details {

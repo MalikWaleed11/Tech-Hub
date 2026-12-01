@@ -1,9 +1,9 @@
 "use client";
 
-import { Dialog as RDialog, Popover as RPopover, Tooltip as RTooltip } from "radix-ui";
+import { Dialog as RDialog } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { CloseIcon, InfoIcon } from "./icons";
+import { CloseIcon } from "./icons";
 
 /* ---------- Dialog ---------- */
 
@@ -110,65 +110,6 @@ export function SheetContent({
         <div className="safe-bottom overflow-y-auto px-5">{children}</div>
       </RDialog.Content>
     </RDialog.Portal>
-  );
-}
-
-/* ---------- Tooltip (hover and keyboard focus) ---------- */
-
-export const TooltipProvider = RTooltip.Provider;
-
-export function Tooltip({ content, children }: { content: ReactNode; children: ReactNode }) {
-  return (
-    <RTooltip.Root>
-      <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
-      <RTooltip.Portal>
-        <RTooltip.Content
-          sideOffset={6}
-          className="z-[70] max-w-64 rounded-md bg-ink px-3 py-2 text-sm text-bg shadow-2 data-[state=delayed-open]:animate-pop-in"
-        >
-          {content}
-          <RTooltip.Arrow className="fill-ink" />
-        </RTooltip.Content>
-      </RTooltip.Portal>
-    </RTooltip.Root>
-  );
-}
-
-/* ---------- Toggletip: "What's this?" explanations that also work on touch screens ---------- */
-
-export function Toggletip({
-  label,
-  children,
-  className,
-}: {
-  /** Accessible name of the button, e.g. "What is SEO?" */
-  label: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <RPopover.Root>
-      <RPopover.Trigger
-        aria-label={label}
-        className={cn(
-          "inline-grid size-11 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:text-accent-text -my-3 -mx-2.5",
-          "focus-visible:outline-3 focus-visible:outline-offset-[-6px] focus-visible:outline-focus",
-          className,
-        )}
-      >
-        <InfoIcon size={17} />
-      </RPopover.Trigger>
-      <RPopover.Portal>
-        <RPopover.Content
-          sideOffset={4}
-          collisionPadding={16}
-          className="z-[70] max-w-72 rounded-lg border border-line bg-raised p-4 text-sm leading-relaxed text-ink-2 shadow-2 data-[state=open]:animate-pop-in"
-        >
-          {children}
-          <RPopover.Arrow className="fill-raised" />
-        </RPopover.Content>
-      </RPopover.Portal>
-    </RPopover.Root>
   );
 }
 

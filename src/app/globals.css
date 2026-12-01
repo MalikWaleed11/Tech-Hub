@@ -331,6 +331,12 @@
   .section {
     padding-block: var(--section);
   }
+  /* Below-the-fold sections skip layout and paint until they're near the screen: much less work on load.
+     Content stays in the accessibility tree and in find-in-page. */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
   .eyebrow {
     font-family: var(--font-sans);
     font-size: var(--text-sm);
@@ -399,5 +405,71 @@
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
+  }
+}
+
+/* Native popover toggletips (see src/components/ui/toggletip.tsx) */
+.toggletip {
+  inset: 0;
+  margin: auto;
+  block-size: fit-content;
+  inline-size: min(18rem, calc(100vw - 32px));
+  color: var(--ink-2);
+}
+.toggletip::backdrop {
+  background: transparent;
+}
+@supports (position-anchor: --a) {
+  .toggletip {
+    inset: auto;
+    margin: 6px 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggletip:popover-open {
+    animation: var(--animate-pop-in);
+  }
+}
+
+/* Native <details> FAQ: smooth height where supported, instant everywhere else */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration-slow) var(--ease-out),
+    content-visibility var(--duration-slow) allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+.faq-item > summary {
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Native <dialog> mobile menu and bottom sheet */
+.menu-dialog::backdrop,
+.sheet-dialog::backdrop {
+  background: rgb(10 10 9 / 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-dialog[open] {
+    animation: var(--animate-sheet-up);
   }
 }

@@ -1,9 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/button";
-import { Accordion, AccordionItem } from "@/components/ui/disclosure";
 import { Badge } from "@/components/ui/display";
-import { ArrowRightIcon, ExternalIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ExternalIcon, PlusIcon } from "@/components/ui/icons";
 import { WEBSITE_TYPES } from "@/config/pricing";
 import { PROJECTS } from "@/config/projects";
 import { SITE } from "@/config/site";
@@ -84,7 +83,7 @@ export async function Promises() {
 export async function About() {
   const t = await getTranslations("about");
   return (
-    <section aria-labelledby="about-title" className="section">
+    <section aria-labelledby="about-title" className="section defer-render">
       <div className="container-page grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="reveal flex flex-col gap-4">
           <p className="eyebrow">{t("eyebrow")}</p>
@@ -115,7 +114,7 @@ export async function Work() {
     { url: "ironyard.gym", node: <IronDesktop /> },
   ];
   return (
-    <section id="work" aria-labelledby="work-title" className="section border-t border-line">
+    <section id="work" aria-labelledby="work-title" className="section defer-render border-t border-line">
       <div className="container-page">
         <SectionHead id="work-title" eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
 
@@ -180,7 +179,11 @@ export async function Process() {
   const t = await getTranslations("process");
   const steps = t.raw("steps") as { day: string; title: string; text: string }[];
   return (
-    <section id="process" aria-labelledby="process-title" className="section bg-deep text-on-deep">
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="section defer-render bg-deep text-on-deep"
+    >
       <div className="container-page">
         <SectionHead
           id="process-title"
@@ -259,7 +262,11 @@ export async function Faq() {
   const fill = (a: string) =>
     a.replace("{from}", formatUsd(cheapest * 100, locale)).replace("{rounds}", String(SITE.revisions.design));
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section border-t border-line bg-band">
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="section defer-render border-t border-line bg-band"
+    >
       <div className="container-page grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="reveal flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
           <p className="eyebrow">{t("eyebrow")}</p>
@@ -267,13 +274,23 @@ export async function Faq() {
             {t("title")}
           </h2>
         </div>
-        <Accordion type="multiple" className="border-t border-line">
-          {items.map((item, i) => (
-            <AccordionItem key={item.q} value={`q${i}`} title={item.q}>
-              {fill(item.a)}
-            </AccordionItem>
+        {/* Native <details>: accessible, works without JavaScript, and adds nothing to the page's JS. */}
+        <div className="border-t border-line">
+          {items.map((item) => (
+            <details key={item.q} className="faq-item group border-b border-line">
+              <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-6 py-5 font-display text-lg font-semibold transition-colors hover:text-accent-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                <h3 className="text-lg">{item.q}</h3>
+                <span
+                  aria-hidden="true"
+                  className="faq-icon grid size-8 shrink-0 place-items-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-200 ease-out"
+                >
+                  <PlusIcon size={16} strokeWidth={2} />
+                </span>
+              </summary>
+              <div className="max-w-[68ch] pb-6 text-ink-2">{fill(item.a)}</div>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

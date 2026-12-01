@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Chip, ChipGroup } from "@/components/ui/choice";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { CheckIcon, FileIcon, UploadIcon } from "@/components/ui/icons";
-import { toast } from "@/components/ui/toast";
+import { Chip, ChipGroup } from "@/components/ui/radio";
+import { toast } from "@/components/ui/toast-store";
 import { postJson } from "@/lib/submit";
 
 /* ---------- Approve the first design ---------- */

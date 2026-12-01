@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OrderFlow } from "@/components/order/order-flow";
 import { isStep } from "@/components/order/steps-def";
+import { ClientMessages } from "@/components/site/client-messages";
 import { RatesProvider } from "@/components/site/currency";
 import { FocusHeader } from "@/components/site/focus-header";
 import { routing } from "@/i18n/routing";
@@ -44,7 +45,9 @@ export default async function OrderStepPage({
     <RatesProvider rates={rates}>
       <FocusHeader backLabel={t("backToSite")} />
       <main id="main" tabIndex={-1} className="container-page py-10 outline-none sm:py-14">
-        <OrderFlow initialStep={step} />
+        <ClientMessages namespaces={["common", "order", "contactFields"]}>
+          <OrderFlow initialStep={step} />
+        </ClientMessages>
       </main>
     </RatesProvider>
   );

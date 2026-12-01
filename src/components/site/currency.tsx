@@ -1,7 +1,17 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { createContext, type ReactNode, useContext, useEffect, useId, useSyncExternalStore } from "react";
+import {
+  createContext,
+  type ReactNode,
+  startTransition,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from "react";
 import {
   CURRENCIES,
   type CurrencyCodeKnown,
@@ -12,11 +22,9 @@ import {
 import { formatApprox } from "@/core/money";
 import { cn } from "@/lib/cn";
 
-/* ---------- Store: the chosen display currency, remembered on this device ---------- */
+/* ---------- The chosen display currency, remembered on this device ---------- */
 
 const KEY = "currency";
-let current: CurrencyCodeKnown | null = null;
-const listeners = new Set<() => void>();
 
 function readInitial(): CurrencyCodeKnown {
   try {
@@ -28,34 +36,21 @@ function readInitial(): CurrencyCodeKnown {
   return guessCurrency(navigator.languages ?? [navigator.language]);
 }
 
-function subscribe(cb: () => void) {
-  listeners.add(cb);
-  return () => {
-    listeners.delete(cb);
-  };
-}
-
-function getSnapshot(): CurrencyCodeKnown | null {
-  return current;
-}
-
-export function setCurrency(code: CurrencyCodeKnown) {
-  current = code;
-  try {
-    localStorage.setItem(KEY, code);
-  } catch {
-    // Not remembered, still applied for this visit.
-  }
-  for (const l of listeners) l();
-}
+const CurrencyContext = createContext<{
+  currency: CurrencyCodeKnown | null;
+  set: (c: CurrencyCodeKnown) => void;
+}>({
+  currency: null,
+  set: () => {},
+});
 
 /** The display currency. Null during server rendering and the first paint, so markup always matches. */
 export function useCurrency(): CurrencyCodeKnown | null {
-  const value = useSyncExternalStore(subscribe, getSnapshot, () => null);
-  useEffect(() => {
-    if (current === null) setCurrency(readInitial());
-  }, []);
-  return value;
+  return useContext(CurrencyContext).currency;
+}
+
+export function useSetCurrency(): (c: CurrencyCodeKnown) => void {
+  return useContext(CurrencyContext).set;
 }
 
 /* ---------- Rates come from the server once per page ---------- */
@@ -63,7 +58,25 @@ export function useCurrency(): CurrencyCodeKnown | null {
 const RatesContext = createContext<RateTable | null>(null);
 
 export function RatesProvider({ rates, children }: { rates: RateTable; children: ReactNode }) {
-  return <RatesContext.Provider value={rates}>{children}</RatesContext.Provider>;
+  const [currency, setState] = useState<CurrencyCodeKnown | null>(null);
+  useEffect(() => {
+    // Low priority: filling in local prices must never block the page from responding.
+    startTransition(() => setState(readInitial()));
+  }, []);
+  const set = useCallback((code: CurrencyCodeKnown) => {
+    try {
+      localStorage.setItem(KEY, code);
+    } catch {
+      // Not remembered, still applied for this visit.
+    }
+    startTransition(() => setState(code));
+  }, []);
+  const value = useMemo(() => ({ currency, set }), [currency, set]);
+  return (
+    <RatesContext.Provider value={rates}>
+      <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
+    </RatesContext.Provider>
+  );
 }
 
 export function useRates(): RateTable | null {
@@ -110,6 +123,7 @@ export function CurrencyPicker({
 }) {
   const id = useId();
   const currency = useCurrency();
+  const setCurrency = useSetCurrency();
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="text-sm font-semibold">

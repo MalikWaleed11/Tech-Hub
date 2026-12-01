@@ -1,9 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Direction } from "radix-ui";
 import type { ReactNode } from "react";
-import { TooltipProvider } from "@/components/ui/overlay";
-import { Toaster } from "@/components/ui/toast";
+import { HydrationMark } from "./hydration-mark";
+
+// Toasts are rarely needed on the public site, so their code loads after the page is interactive.
+const Toaster = dynamic(() => import("@/components/ui/toaster").then((m) => m.Toaster), { ssr: false });
 
 export function Providers({
   dir,
@@ -16,10 +19,9 @@ export function Providers({
 }) {
   return (
     <Direction.Provider dir={dir}>
-      <TooltipProvider delayDuration={250}>
-        {children}
-        <Toaster closeLabel={closeLabel} />
-      </TooltipProvider>
+      {children}
+      <Toaster closeLabel={closeLabel} />
+      <HydrationMark />
     </Direction.Provider>
   );
 }

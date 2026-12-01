@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Button, buttonClass } from "@/components/ui/button";
 import { AlertIcon, CheckIcon, CopyIcon, ExternalIcon, MailIcon } from "@/components/ui/icons";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@/components/ui/toast-store";
 import { SITE } from "@/config/site";
 import { formatUsd } from "@/core/money";
 import { Link } from "@/i18n/navigation";

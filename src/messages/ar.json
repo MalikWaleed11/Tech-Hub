@@ -115,7 +115,7 @@
     "from": "يبدأ من",
     "days": "جاهز خلال {days} يومًا تقريبًا",
     "choose": "اختر هذا",
-    "chooseLabel": "اختر {name}",
+    "chooseLabel": "اختر هذا: {name}",
     "recommended": "الأنسب لمعظم الأعمال",
     "includes": "يشمل {items}",
     "extrasTitle": "إضافات",

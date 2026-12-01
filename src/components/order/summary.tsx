@@ -1,15 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Dialog as RDialog } from "radix-ui";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CurrencyPicker, useCurrency, useLocalAmount } from "@/components/site/currency";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/display";
-import { ChevronDownIcon, ClockIcon, CopyIcon, LockIcon } from "@/components/ui/icons";
-import { SheetContent } from "@/components/ui/overlay";
+import { ChevronDownIcon, ClockIcon, CloseIcon, CopyIcon, LockIcon } from "@/components/ui/icons";
 import { AnimatedNumber } from "@/components/ui/price";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@/components/ui/toast-store";
 import { ADDONS, CARE_PLAN } from "@/config/pricing";
 import { formatUsd } from "@/core/money";
 import type { Quote } from "@/core/pricing";
@@ -163,6 +161,7 @@ export function MobileBar({
   const tc = useTranslations("common");
   const locale = useLocale();
   const [typing, setTyping] = useState(false);
+  const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const on = (e: FocusEvent) =>
       setTyping(
@@ -185,30 +184,58 @@ export function MobileBar({
       )}
     >
       <div className="flex items-center gap-3">
-        <RDialog.Root>
-          <RDialog.Trigger className="flex min-h-12 flex-1 flex-col items-start justify-center rounded-md text-start">
-            <span className="flex items-center gap-1 text-xs font-medium text-ink-2">
-              {t("total")}
-              <ChevronDownIcon size={14} className="rotate-180" />
-              <span className="sr-only">{t("show")}</span>
-            </span>
-            {ready ? (
-              <AnimatedNumber
-                value={quote.totalCents}
-                step={100}
-                format={(c) => formatUsd(c, locale)}
-                className="font-display text-xl font-bold leading-tight"
-              />
-            ) : (
-              <Skeleton className="mt-1 h-6 w-20" />
-            )}
-          </RDialog.Trigger>
-          <SheetContent title={t("title")} closeLabel={tc("close")}>
-            <div className="pb-4">
-              <SummaryContent quote={quote} ready={ready} />
-            </div>
-          </SheetContent>
-        </RDialog.Root>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => sheet.current?.showModal()}
+          className="flex min-h-12 flex-1 flex-col items-start justify-center rounded-md text-start"
+        >
+          <span className="flex items-center gap-1 text-xs font-medium text-ink-2">
+            {t("total")}
+            <ChevronDownIcon size={14} className="rotate-180" />
+            <span className="sr-only">{t("show")}</span>
+          </span>
+          {ready ? (
+            <AnimatedNumber
+              value={quote.totalCents}
+              step={100}
+              format={(c) => formatUsd(c, locale)}
+              className="font-display text-xl font-bold leading-tight"
+            />
+          ) : (
+            <Skeleton className="mt-1 h-6 w-20" />
+          )}
+        </button>
+        {/* Native <dialog> bottom sheet: focus trap, Escape and backdrop come from the browser. */}
+        <dialog
+          ref={sheet}
+          aria-labelledby="sheet-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) sheet.current?.close();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") sheet.current?.close();
+          }}
+          className="sheet-dialog m-0 mt-auto max-h-[88dvh] w-full max-w-none rounded-t-2xl border-t border-line bg-raised p-0 text-ink shadow-3"
+        >
+          <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line-strong/50" />
+          <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
+            <h2 id="sheet-title" className="text-lg">
+              {t("title")}
+            </h2>
+            <button
+              type="button"
+              aria-label={tc("close")}
+              onClick={() => sheet.current?.close()}
+              className="-me-2 grid size-11 place-items-center rounded-md text-ink-2 hover:bg-ink/[0.06] hover:text-ink"
+            >
+              <CloseIcon size={20} />
+            </button>
+          </div>
+          <div className="safe-bottom overflow-y-auto px-5 pb-4">
+            <SummaryContent quote={quote} ready={ready} showShare={false} />
+          </div>
+        </dialog>
         <Button onClick={action.onClick} loading={action.loading} className="min-h-12 flex-[1.4]">
           {action.label}
         </Button>

@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { CopyIcon } from "@/components/ui/icons";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/overlay";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@/components/ui/toast-store";
 import type { OrderStatus } from "@/core/order-status";
 
 const UNDO_MS = 5000;

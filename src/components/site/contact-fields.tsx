@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Chip, ChipGroup } from "@/components/ui/choice";
 import { Field, Input } from "@/components/ui/field";
-import { type Channel, type ContactError, normalizeContact } from "@/core/order-input";
+import { Chip, ChipGroup } from "@/components/ui/radio";
+import { type Channel, type ContactError, normalizeContact } from "@/core/contact";
 
 /** Error message key for a contact value, or null when it's fine. */
 export function contactError(channel: Channel, value: string): ContactError | null {

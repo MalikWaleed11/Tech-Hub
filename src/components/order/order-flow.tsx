@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useContactErrorText } from "@/components/site/contact-fields";
 import { useCurrency } from "@/components/site/currency";
 import { FormFailure } from "@/components/site/mockup-form";
@@ -86,12 +86,15 @@ export function OrderFlow({ initialStep }: { initialStep: Step }) {
   /* ---------- Load the draft, restore choices, and record the funnel start ---------- */
   useEffect(() => {
     const d = loadDraft();
-    setDraft(d);
-    setSent(loadSent());
     if (!new URLSearchParams(window.location.search).has("type") && d.selection) {
       navigate(`${window.location.pathname}?${serializeSelection(d.selection)}`, "replace");
     }
-    setMounted(true);
+    // Low priority, so restoring the draft never blocks the first interaction.
+    startTransition(() => {
+      setDraft(d);
+      setSent(loadSent());
+      setMounted(true);
+    });
     track("started_order");
   }, []);
 

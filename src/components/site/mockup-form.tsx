@@ -3,12 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Chip, ChipGroup } from "@/components/ui/choice";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { AlertIcon, CheckIcon } from "@/components/ui/icons";
+import { Chip, ChipGroup } from "@/components/ui/radio";
 import { WEBSITE_TYPES } from "@/config/pricing";
 import { SITE } from "@/config/site";
-import type { Channel } from "@/core/order-input";
+import type { Channel } from "@/core/contact";
 import { track } from "@/lib/analytics";
 import { postJson, type SubmitError } from "@/lib/submit";
 import { ContactFields, contactError, useContactErrorText } from "./contact-fields";
