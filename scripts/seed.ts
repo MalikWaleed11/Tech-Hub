@@ -22,6 +22,7 @@ import {
   startWork,
 } from "@/server/order-actions";
 import { createOrder, type NewOrder } from "@/server/orders";
+import { ensureTestAdmin } from "@/server/test-admin";
 
 if (process.env.VERCEL_ENV || process.env.NODE_ENV === "production") {
   console.error(
@@ -255,5 +256,11 @@ await db().execute(
   sql`update notifications set status = 'failed', sent_at = null, attempts = 3, last_error = 'Sample: Discord returned 500 (this is fake)'
       where id = (select id from notifications where channel = 'discord' order by created_at desc limit 1)`,
 );
+if (process.env.ALLOW_TEST_LOGIN) {
+  await ensureTestAdmin(process.env.TEST_ADMIN_PASSWORD ?? "local-dev-password");
+  console.info(
+    "Test admin: admin@test.local (password from TEST_ADMIN_PASSWORD, default local-dev-password)",
+  );
+}
 console.info("Sample data ready.");
 await closeDb();
