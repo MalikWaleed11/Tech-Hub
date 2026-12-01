@@ -198,7 +198,7 @@ so Claude can push changes there.
 - [ ] Go to https://vercel.com/signup and choose **Continue with GitHub**.
 - [ ] Upgrade to **Pro**: avatar menu → **Settings** → **Billing** → **Upgrade to Pro**. Pro allows
       commercial use; the free Hobby plan does not.
-- [ ] **Add New…** → **Project** → find `corner-sites` → **Import**. Vercel detects Next.js by itself.
+- [ ] **Add New…** → **Project** → find `Tech-Hub` → **Import**. Vercel detects Next.js by itself.
       Don't press Deploy yet. First do C to G, then come back.
 
 ### C. Database and file storage (inside Vercel)
