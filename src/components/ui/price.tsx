@@ -16,11 +16,14 @@ export function AnimatedNumber({
   format,
   className,
   duration = 280,
+  step = 1,
 }: {
   value: number;
   format: (n: number) => string;
   className?: string;
   duration?: number;
+  /** Intermediate values snap to multiples of this (e.g. 100 cents = whole dollars). */
+  step?: number;
 }) {
   const [shown, setShown] = useState(value);
   const from = useRef(value);
@@ -37,7 +40,7 @@ export function AnimatedNumber({
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - (1 - t) ** 3;
-      setShown(Math.round(a + (value - a) * eased));
+      setShown(Math.round((a + (value - a) * eased) / step) * step);
       if (t < 1) frame.current = requestAnimationFrame(tick);
       else from.current = value;
     };
@@ -46,7 +49,7 @@ export function AnimatedNumber({
       if (frame.current) cancelAnimationFrame(frame.current);
       from.current = value;
     };
-  }, [value, duration]);
+  }, [value, duration, step]);
 
   return (
     <span className={cn("num", className)}>
