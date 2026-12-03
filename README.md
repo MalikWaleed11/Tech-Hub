@@ -212,14 +212,27 @@ The project `tech-hub` in your Vercel team is connected to the GitHub repository
       retried daily instead of hourly. After upgrading, change `"17 6 * * *"` to `"17 * * * *"` in
       `vercel.json` to retry hourly again.
 
-### C. Database and file storage (done)
+### C. Database and file storage
 
-- The database is a Neon project called `corner-sites` in Frankfurt, with two branches: `production`
-  for real orders and `preview` for test deployments, so tests never touch real orders. Its connection
-  strings are set in Vercel as `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
-- File storage is a private Vercel Blob store called `corner-sites-files`, connected to the project
-  (`BLOB_READ_WRITE_TOKEN`). It holds logos and photos from the status page and the free-mockup form.
-  Only you can open them from the admin.
+The database is a Neon project called `corner-sites` in Frankfurt with two branches: `production` for
+real orders, and `preview`, the default, which holds no client data. File storage is a private Vercel Blob
+store called `corner-sites-files`, already connected to the project (`BLOB_READ_WRITE_TOKEN`). It holds
+logos and photos from the status page and the free-mockup form, and only you can open them from the admin.
+
+Connect the database to Vercel with Neon's own integration, so no password is ever copied by hand:
+
+- [ ] https://console.neon.tech → project `corner-sites` → **Integrations** → **Vercel** → **Add** →
+      **Install from Vercel Marketplace**.
+- [ ] In Vercel: **Install** → **Link Existing Neon Account** → **Continue** → allow it for the
+      `Polyscript` team and the `tech-hub` project.
+- [ ] In **Integrate Neon**: Vercel project `tech-hub`, Neon project `corner-sites`, **Production
+      branch** `production` (not the default), database `corner_sites`, role `corner_sites_owner`.
+- [ ] Leave **Create a branch for your development environment** off. Turn on **Automatically delete
+      obsolete Neon branches**. **Connect** → **Done**.
+
+This sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel. Live deployments use the `production`
+branch. Each test (Preview) deployment gets its own copy of the empty `preview` branch, so tests never
+see or change real orders, and never email a real client.
 
 ### D. Your own secrets
 
