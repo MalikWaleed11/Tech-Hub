@@ -26,7 +26,7 @@ export default async function LeadsPage() {
               className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-start sm:justify-between"
             >
               <div className="flex flex-col gap-1 text-sm">
-                <p className="font-display text-lg font-bold">
+                <p className="font-display text-lg font-light">
                   {l.businessName} <span className="num text-sm font-normal text-ink-3">{l.ref}</span>
                 </p>
                 <p className="text-ink-2">

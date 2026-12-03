@@ -50,12 +50,12 @@ export function Radio({
         id={id}
         {...props}
         className={cn(
-          "mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-full border-[1.5px] border-line-strong bg-surface",
+          "mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-full border-[1.5px] border-line-strong bg-surface group-data-[state=checked]:border-ink",
           "transition-colors group-hover:border-ink-2 data-[state=checked]:border-accent",
           "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
         )}
       >
-        <RRadio.Indicator className="size-2.5 animate-pop-in rounded-full bg-accent" />
+        <RRadio.Indicator className="size-2.5 animate-pop-in rounded-full bg-ink" />
       </RRadio.Item>
       <span className="flex flex-col gap-0.5">
         <span className="font-medium leading-snug">{label}</span>
@@ -71,9 +71,9 @@ export function RadioCard({ className, children, ...props }: ComponentProps<type
     <RRadio.Item
       {...props}
       className={cn(
-        "group relative flex w-full flex-col items-start gap-1 rounded-lg border border-line bg-surface p-4 text-start",
-        "shadow-1 transition-[border-color,box-shadow,background-color] duration-150 hover:border-line-strong",
-        "data-[state=checked]:border-accent data-[state=checked]:shadow-[0_0_0_1px_var(--accent)]",
+        "spot group relative flex w-full flex-col items-start gap-1 rounded-2xl border border-line bg-surface p-5 text-start",
+        "transition-[border-color,box-shadow] duration-300 hover:border-ink/25",
+        "data-[state=checked]:border-ink data-[state=checked]:shadow-[0_0_0_1px_var(--ink)]",
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,
       )}
@@ -82,7 +82,7 @@ export function RadioCard({ className, children, ...props }: ComponentProps<type
         aria-hidden="true"
         className={cn(
           "absolute end-4 top-4 grid size-5 place-items-center rounded-full border-[1.5px] border-line-strong",
-          "group-data-[state=checked]:border-accent group-data-[state=checked]:bg-accent group-data-[state=checked]:text-accent-ink",
+          "group-data-[state=checked]:border-ink group-data-[state=checked]:bg-ink group-data-[state=checked]:text-bg",
         )}
       >
         <CheckIcon size={12} strokeWidth={3} className="opacity-0 group-data-[state=checked]:opacity-100" />
@@ -104,8 +104,8 @@ export function Chip({ className, children, ...props }: ComponentProps<typeof RR
     <RRadio.Item
       {...props}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 font-medium",
-        "transition-colors duration-150 hover:border-ink-2",
+        "inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-5 font-medium",
+        "transition-colors duration-200 hover:border-ink-2",
         "data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-bg",
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
         className,

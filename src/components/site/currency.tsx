@@ -126,7 +126,7 @@ export function CurrencyPicker({
   const setCurrency = useSetCurrency();
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <div className="relative">
@@ -137,7 +137,7 @@ export function CurrencyPicker({
             if (isKnownCurrency(e.target.value)) setCurrency(e.target.value);
           }}
           className={cn(
-            "min-h-11 w-full cursor-pointer appearance-none rounded-md border px-3 pe-9 text-base font-medium",
+            "min-h-11 w-full cursor-pointer appearance-none rounded-full border px-4 pe-10 text-[0.9375rem] font-medium",
             tone === "inverse"
               ? "border-on-deep-line bg-deep-2 text-on-deep"
               : "border-line-strong bg-surface text-ink hover:border-ink-2",
@@ -152,7 +152,7 @@ export function CurrencyPicker({
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 opacity-60"
+          className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 opacity-60"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"

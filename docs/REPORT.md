@@ -5,6 +5,9 @@ workspace, not on the live site (there is no live site yet).
 
 ## What was built
 
+The look follows the supplied reference template (warm paper, ink pill buttons, light IBM Plex headings, mono
+labels, hairline cards); see `docs/design-qa/README.md`, round 4.
+
 - **Public site**, English and Arabic (right to left): hero, promises, labelled concept work, prices with
   tabs and a local-currency estimate, extras, process, about, a free-mockup form (with optional logo and
   photo uploads), FAQ and contact.
@@ -29,7 +32,7 @@ workspace, not on the live site (there is no live site yet).
 - **Quality**: strict TypeScript; unit, integration and browser tests; accessibility scans; visual
   screenshot tests; Lighthouse budgets in CI; security headers and a content security policy.
 - **Docs**: README (run, change, deploy, rotate, restore, troubleshoot), the "Things only you can do"
-  checklist, architecture decisions, known issues and three rounds of design QA screenshots.
+  checklist, architecture decisions, known issues and four rounds of design QA screenshots (the fourth is the redesign).
 
 ## Tests (latest run)
 
@@ -45,22 +48,24 @@ workspace, not on the live site (there is no live site yet).
 ## Lighthouse (real numbers)
 
 Simulated mid-range phone on a slow 4G connection (Lighthouse's default mobile test), three runs per page.
-The median is shown, with the three performance scores in brackets.
+The median is shown, with the three performance scores in brackets. Measured after the redesign
+(3 December 2026).
 
 | Page          | Performance     | Accessibility | Best practices | SEO | LCP   | CLS  | TBT    |
 | ------------- | --------------- | ------------- | -------------- | --- | ----- | ---- | ------ |
-| Home          | 96 (96, 96, 98) | 100           | 100            | 100 | 0.9 s | 0.00 | 239 ms |
-| Home, Arabic  | 94 (94, 94, 92) | 100           | 100            | 100 | 1.0 s | 0.02 | 294 ms |
-| Order, step 1 | 95 (95, 90, 95) | 100           | 100            | 100 | 0.9 s | 0.00 | 273 ms |
-| Order, step 2 | 94 (94, 98, 91) | 100           | 100            | 100 | 0.9 s | 0.00 | 287 ms |
+| Home          | 95 (93, 95, 95) | 100           | 100            | 100 | 1.1 s | 0.00 | 270 ms |
+| Home, Arabic  | 91 (92, 80, 91) | 100           | 100            | 100 | 1.3 s | 0.03 | 344 ms |
+| Order, step 1 | 94 (96, 94, 93) | 100           | 100            | 100 | 0.9 s | 0.00 | 297 ms |
+| Order, step 2 | 91 (91, 95, 91) | 100           | 100            | 100 | 0.9 s | 0.00 | 367 ms |
 
-**Honest summary:** accessibility, best practices and SEO are 100 everywhere. Performance is 94–96 at the
-median: two pages reach the 95 target and two sit at 94. Single runs swing between 90 and 98 in this
-shared workspace; an earlier measurement, taken while it was busier, gave 91–92 for the same code. Pages
-appear fast (LCP about 1 second, almost no layout shift). What remains is about 250–300 ms of start-up
-work on a simulated slow phone, mostly the browser's first layout and React taking over the page; the
-page itself is small (under 1,000 elements). CI fails a change if the median drops below 90 or any page
-breaks the time, layout-shift or size budgets.
+**Honest summary:** accessibility, best practices and SEO are 100 everywhere. Performance is 91–95 at the
+median: the home page reaches the 95 target and the other three sit at 91–94. Before the redesign they
+were 94–96; the new fonts and the hero's word-by-word reveal add a little start-up work. Single runs swing
+by several points in this shared workspace (one Arabic run dropped to 80). Pages appear fast (LCP about
+1 second, almost no layout shift). What remains is about 270–370 ms of start-up work on a simulated slow
+phone, mostly the browser's first layout and React taking over the page; the page itself is small (under
+1,000 elements). CI fails a change if the median drops below 90 or any page breaks the time, layout-shift
+or size budgets.
 
 JavaScript per page is about 200 KB compressed. About 65 KB more is the order flow, which loads in the
 background after the page is ready so that "Start your order" opens instantly. The CI budget (280 KB)
@@ -136,7 +141,7 @@ browser there, which is a heavy extra piece to maintain for one button.
   `docs/known-issues.md`.
 - **Arabic page layout shift of 0.02** while the Arabic font loads. This is well under the 0.1 "good"
   limit.
-- **Lighthouse performance 94–96**, just under 95 on two of four pages, as explained above.
+- **Lighthouse performance 91–95**, just under 95 on three of four pages, as explained above.
 - **Arabic text is a careful draft.** A native speaker should read it before launch.
 - **Legal pages are templates.** In particular, decide whether the care plan can be stopped at any time,
   as the terms currently say.

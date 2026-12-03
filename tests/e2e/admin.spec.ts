@@ -45,7 +45,7 @@ test.describe("admin", () => {
     await expect(page.getByRole("button", { name: "Mark paid in full" })).toHaveCount(0);
 
     await page.getByRole("button", { name: /Approve and create deposit link/ }).click();
-    await expect(page.getByText("Approving…")).toBeVisible();
+    await expect(page.getByText("Approving…", { exact: true })).toBeVisible();
     await expect(page.getByText("Approved").first()).toBeVisible({ timeout: 12_000 });
 
     await page.getByRole("button", { name: "Mark deposit paid" }).click();

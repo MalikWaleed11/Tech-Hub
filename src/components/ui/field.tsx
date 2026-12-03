@@ -52,7 +52,7 @@ export function Field({
   return (
     <FieldContext.Provider value={{ id: fieldId, describedBy, invalid: Boolean(error), required }}>
       <div className={cn("flex flex-col gap-2", className)}>
-        <label htmlFor={fieldId} className="text-sm font-semibold text-ink">
+        <label htmlFor={fieldId} className="text-sm font-medium text-ink">
           {label}
           {!required && optionalLabel ? (
             <span className="ms-1.5 font-normal text-ink-3">{optionalLabel}</span>
@@ -86,10 +86,10 @@ function useFieldProps<T extends { id?: string; "aria-describedby"?: string; req
 }
 
 export const controlClass =
-  "w-full rounded-md border border-line-strong bg-surface px-3.5 text-base text-ink " +
-  "shadow-[inset_0_1px_1px_rgb(20_20_20/0.04)] transition-[border-color,box-shadow] duration-150 " +
+  "w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink " +
+  "transition-[border-color,box-shadow] duration-200 " +
   "placeholder:text-ink-3 hover:border-ink-2 " +
-  "focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/25 " +
+  "focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/[0.07] " +
   "aria-invalid:border-danger aria-invalid:focus:ring-danger/20 disabled:opacity-60";
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {

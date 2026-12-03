@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { CheckIcon } from "@/components/ui/icons";
 import { SITE } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { uploadsEnabled } from "@/server/uploads";
@@ -11,19 +10,21 @@ export async function MockupSection() {
   const tf = await getTranslations("footer");
   const locale = (await getLocale()) as Locale;
   return (
-    <section id="mockup" aria-labelledby="mockup-title" className="section defer-render border-t border-line">
+    <section id="mockup" aria-labelledby="mockup-title" className="section border-t border-line">
       <div className="container-page grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-        <div className="reveal flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
           <p className="eyebrow">{t("eyebrow")}</p>
-          <h2 id="mockup-title" className="max-w-[16ch] text-3xl">
+          <h2 id="mockup-title" className="title-reveal max-w-[20ch] text-4xl font-light leading-[1.05]">
             {t("title")}
           </h2>
-          <p className="max-w-[46ch] text-lg text-ink-2">{t("intro", { days: SITE.mockupDays })}</p>
-          <ul className="flex flex-col gap-3">
+          <p className="max-w-[46ch] text-lg leading-relaxed text-ink-2">
+            {t("intro", { days: SITE.mockupDays })}
+          </p>
+          <ul className="flex flex-col gap-4">
             {(["bullet1", "bullet2", "bullet3"] as const).map((k) => (
-              <li key={k} className="flex items-start gap-3">
-                <CheckIcon size={20} strokeWidth={2.2} className="mt-0.5 shrink-0 text-accent" />
-                {t(k)}
+              <li key={k} className="flex gap-4">
+                <span aria-hidden="true" className="w-px shrink-0 bg-ink/15" />
+                <span className="text-ink-2">{t(k)}</span>
               </li>
             ))}
           </ul>
@@ -31,7 +32,7 @@ export async function MockupSection() {
             {t("direct")} {tf("discord")}:{" "}
             <a
               href={SITE.contact.discordUrl}
-              className="font-semibold text-ink underline underline-offset-2"
+              className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
               rel="noopener"
               target="_blank"
               dir="ltr"
@@ -42,7 +43,7 @@ export async function MockupSection() {
             {tf("email")}:{" "}
             <a
               href={`mailto:${SITE.contact.email}`}
-              className="font-semibold text-ink underline underline-offset-2"
+              className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
               dir="ltr"
             >
               {SITE.contact.email}

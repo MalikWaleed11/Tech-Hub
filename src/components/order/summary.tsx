@@ -58,12 +58,12 @@ export function SummaryContent({
 
       <div className="flex flex-col gap-1 border-t border-line pt-4" aria-live="polite" aria-atomic="true">
         <div className="flex items-baseline justify-between gap-4">
-          <span className="font-semibold">{t("total")}</span>
+          <span className="font-medium">{t("total")}</span>
           {ready ? (
             <AnimatedNumber
               value={quote.totalCents}
               format={usd}
-              className="font-display text-3xl font-bold tracking-tight"
+              className="font-display text-4xl font-light tracking-tight"
             />
           ) : (
             <Skeleton className="h-8 w-24" />
@@ -77,24 +77,24 @@ export function SummaryContent({
       <dl className="flex flex-col gap-2 text-[0.9375rem]">
         <div className="flex justify-between gap-4">
           <dt className="text-ink-2">{t("today")}</dt>
-          <dd className="num font-semibold text-success">{usd(0)}</dd>
+          <dd className="num font-medium text-success">{usd(0)}</dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-ink-2">{t("deposit")}</dt>
-          <dd className="num font-semibold">
+          <dd className="num font-medium">
             {ready ? <AnimatedNumber value={quote.depositCents} step={100} format={usd} /> : "…"}
           </dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-ink-2">{t("final")}</dt>
-          <dd className="num font-semibold">
+          <dd className="num font-medium">
             {ready ? <AnimatedNumber value={quote.finalCents} step={100} format={usd} /> : "…"}
           </dd>
         </div>
         {quote.carePlan ? (
           <div className="flex justify-between gap-4">
             <dt className="text-ink-2">{t("careMonthly")}</dt>
-            <dd className="num font-semibold">{t("perMonth", { price: usd(CARE_PLAN.monthly * 100) })}</dd>
+            <dd className="num font-medium">{t("perMonth", { price: usd(CARE_PLAN.monthly * 100) })}</dd>
           </div>
         ) : null}
         <div className="mt-1 flex justify-between gap-4 border-t border-line pt-3">
@@ -102,7 +102,7 @@ export function SummaryContent({
             <ClockIcon size={16} />
             {t("delivery")}
           </dt>
-          <dd className="num font-semibold">{t("deliveryDays", { days: quote.deliveryDays })}</dd>
+          <dd className="num font-medium">{t("deliveryDays", { days: quote.deliveryDays })}</dd>
         </div>
       </dl>
 
@@ -200,7 +200,7 @@ export function MobileBar({
               value={quote.totalCents}
               step={100}
               format={(c) => formatUsd(c, locale)}
-              className="font-display text-xl font-bold leading-tight"
+              className="font-display text-xl font-light leading-tight"
             />
           ) : (
             <Skeleton className="mt-1 h-6 w-20" />

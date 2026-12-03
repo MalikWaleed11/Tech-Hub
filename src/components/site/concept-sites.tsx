@@ -61,17 +61,13 @@ export function BrowserFrame({
 
 export function PhoneFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      dir="ltr"
-      lang="en"
-      className={cn(
-        "rounded-[14cqw] bg-[#0d0f11] p-[3.2cqw] shadow-3 ring-1 ring-white/10 [container-type:inline-size]",
-        className,
-      )}
-    >
-      <div className="relative overflow-hidden rounded-[11cqw] bg-white">
-        <div className="absolute start-1/2 top-[2.4cqw] z-10 h-[5.5cqw] w-[28cqw] -translate-x-1/2 rounded-full bg-[#0d0f11]" />
-        {children}
+    // The outer box is the size reference: the bezel and corners scale with the phone, not with the screen.
+    <div dir="ltr" lang="en" className={cn("[container-type:inline-size]", className)}>
+      <div className="rounded-[14cqw] bg-[#0d0f11] p-[3.2cqw] shadow-3 ring-1 ring-white/10">
+        <div className="relative overflow-hidden rounded-[11cqw] bg-white [container-type:inline-size]">
+          <div className="absolute start-1/2 top-[2.4cqw] z-10 h-[5.5cqw] w-[28cqw] -translate-x-1/2 rounded-full bg-[#0d0f11]" />
+          {children}
+        </div>
       </div>
     </div>
   );

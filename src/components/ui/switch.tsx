@@ -27,7 +27,7 @@ export function Switch({
         {...props}
         className={cn(
           "relative h-7 w-12 shrink-0 rounded-full bg-line-strong transition-colors duration-200",
-          "data-[state=checked]:bg-accent",
+          "data-[state=checked]:bg-ink",
           "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
         )}
       >

@@ -59,7 +59,7 @@ export function ThemeToggle({
       }}
       aria-label={mode === "dark" ? labels.toLight : labels.toDark}
       className={cn(
-        "grid size-11 place-items-center rounded-md text-current opacity-80 transition hover:bg-white/10 hover:opacity-100",
+        "grid size-11 place-items-center rounded-full text-ink-2 transition-colors hover:bg-ink/[0.05] hover:text-ink",
         className,
       )}
     >
@@ -89,7 +89,7 @@ export function ThemeSelect({
           apply(t);
           setTheme(t);
         }}
-        className="min-h-11 cursor-pointer rounded-md border border-on-deep-line bg-transparent px-2 text-on-deep"
+        className="min-h-11 cursor-pointer rounded-full border border-line bg-transparent px-3 text-ink"
       >
         <option value="system">{labels.system}</option>
         <option value="light">{labels.light}</option>

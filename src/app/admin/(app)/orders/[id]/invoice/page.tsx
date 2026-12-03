@@ -32,12 +32,12 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       <article className="rounded-lg border border-line bg-white p-8 text-[#141414] shadow-1 print:border-0 print:p-0 print:shadow-none sm:p-12">
         <header className="flex flex-wrap items-start justify-between gap-6 border-b border-[#e4e1d9] pb-8">
           <div>
-            <p className="font-display text-2xl font-bold">{SITE.name}</p>
+            <p className="font-display text-2xl font-light">{SITE.name}</p>
             <p className="text-sm text-[#4d4b46]">{SITE.location.en}</p>
             <p className="text-sm text-[#4d4b46]">{SITE.contact.email}</p>
           </div>
           <div className="text-end">
-            <p className="font-display text-xl font-bold">Invoice {order.ref}</p>
+            <p className="font-display text-xl font-light">Invoice {order.ref}</p>
             <p className="text-sm text-[#4d4b46]">Issued {day(order.createdAt)}</p>
             <p className="text-sm text-[#4d4b46]">Currency: US dollars (USD)</p>
           </div>
@@ -77,7 +77,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               <td colSpan={3} className="pt-4 text-end font-semibold">
                 Total
               </td>
-              <td className="num pt-4 text-end font-bold">{usd(order.totalCents)}</td>
+              <td className="num pt-4 text-end font-semibold">{usd(order.totalCents)}</td>
             </tr>
             <tr>
               <td colSpan={3} className="pt-1 text-end text-[#4d4b46]">
@@ -89,7 +89,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               <td colSpan={3} className="pt-1 text-end font-semibold">
                 Balance due
               </td>
-              <td className="num pt-1 text-end font-bold">{usd(order.totalCents - paidTotal)}</td>
+              <td className="num pt-1 text-end font-semibold">{usd(order.totalCents - paidTotal)}</td>
             </tr>
           </tfoot>
         </table>

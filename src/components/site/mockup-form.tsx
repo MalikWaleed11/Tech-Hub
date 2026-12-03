@@ -145,14 +145,11 @@ export function MockupForm({ uploads = false }: { uploads?: boolean }) {
 
   if (done) {
     return (
-      <div
-        role="status"
-        className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 shadow-2 sm:p-8"
-      >
+      <div role="status" className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
         <span className="grid size-11 place-items-center rounded-full bg-success-soft text-success">
           <CheckIcon size={22} strokeWidth={2.4} />
         </span>
-        <h3 className="text-2xl">{t("successTitle", { ref: done.ref })}</h3>
+        <h3 className="text-3xl font-light">{t("successTitle", { ref: done.ref })}</h3>
         <p className="text-ink-2">
           {t("successText", {
             channel: tf(done.channel),
@@ -190,7 +187,7 @@ export function MockupForm({ uploads = false }: { uploads?: boolean }) {
       onSubmit={onSubmit}
       onFocusCapture={() => setEngaged(true)}
       noValidate
-      className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 shadow-2 sm:p-8"
+      className="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-5 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t("name")} optionalLabel={tc("optional")}>

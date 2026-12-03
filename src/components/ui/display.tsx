@@ -7,7 +7,7 @@ import { CheckIcon } from "./icons";
 export type BadgeTone = "neutral" | "accent" | "success" | "warning" | "danger" | "inverse";
 
 const badgeTones: Record<BadgeTone, string> = {
-  neutral: "bg-band text-ink-2 border-line",
+  neutral: "bg-ink/[0.045] text-ink-2 border-transparent",
   accent: "bg-accent-soft text-accent-text border-transparent",
   success: "bg-success-soft text-success border-transparent",
   warning: "bg-warning-soft text-warning border-transparent",
@@ -24,7 +24,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium",
         badgeTones[tone],
         className,
       )}
@@ -45,9 +45,8 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-lg border border-line bg-surface shadow-1 [box-shadow:var(--shadow-1),var(--highlight)]",
-        interactive &&
-          "transition-[border-color,box-shadow,transform] duration-200 hover:border-line-strong hover:shadow-2",
+        "spot rounded-2xl border border-line bg-surface",
+        interactive && "transition-[border-color] duration-300 hover:border-ink/20",
         className,
       )}
       {...props}
@@ -86,7 +85,7 @@ export function EmptyState({
       {icon ? (
         <div className="grid size-12 place-items-center rounded-full bg-band text-ink-2">{icon}</div>
       ) : null}
-      <p className="font-display text-lg font-bold">{title}</p>
+      <p className="font-display text-lg font-light">{title}</p>
       {children ? <div className="max-w-sm text-sm text-ink-2">{children}</div> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
@@ -128,9 +127,9 @@ export function Stepper({
             <span className="flex items-center gap-2">
               <span
                 className={cn(
-                  "num grid size-7 shrink-0 place-items-center rounded-full border text-xs font-bold transition-colors duration-200",
+                  "num grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[0.6875rem] transition-colors duration-200",
                   done && "border-ink bg-ink text-bg",
-                  active && "border-accent bg-accent text-accent-ink",
+                  active && "border-ink text-ink ring-4 ring-ink/[0.07]",
                   !done && !active && "border-line-strong text-ink-3",
                 )}
               >
@@ -139,7 +138,7 @@ export function Stepper({
               {/* Visible from tablet up; on phones it stays available to screen readers. */}
               <span
                 className={cn(
-                  "sr-only text-sm font-semibold md:not-sr-only",
+                  "sr-only text-sm font-medium md:not-sr-only",
                   active ? "text-ink" : done ? "text-ink-2" : "text-ink-3",
                 )}
               >

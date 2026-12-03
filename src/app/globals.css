@@ -11,61 +11,62 @@
   :root {
     color-scheme: light dark;
 
-    /* Surfaces */
-    --bg: light-dark(#ffffff, #111110);
-    --band: light-dark(#f5f3ee, #161614);
-    --surface: light-dark(#ffffff, #1b1b19);
-    --raised: light-dark(#ffffff, #23231f);
-    --sunken: light-dark(#efede6, #0c0c0b);
+    /* Surfaces: warm paper, white cards, hairline borders */
+    --bg: light-dark(#f5f4f0, #0f0f0e);
+    --band: light-dark(#edece7, #151514);
+    --surface: light-dark(#ffffff, #171716);
+    --raised: light-dark(#ffffff, #1f1f1d);
+    --sunken: light-dark(#edece7, #0b0b0a);
 
-    /* Text */
-    --ink: light-dark(#141414, #f1efe9);
-    --ink-2: light-dark(#4d4b46, #c2beb4);
-    --ink-3: light-dark(#6b6862, #9d998f);
+    /* Text: ink, then two quieter greys that still pass AA on paper and on cards */
+    --ink: light-dark(#111111, #ededea);
+    --ink-2: light-dark(#4a4945, #c4c2bb);
+    --ink-3: light-dark(#62615c, #9b9a94);
 
     /* Lines: --line is decorative, --line-strong meets 3:1 for form controls */
-    --line: light-dark(#e4e1d9, #2d2c28);
+    --line: light-dark(#e3e1db, #2a2927);
     --line-strong: light-dark(#8c887f, #6e6a62);
 
-    /* The one action colour */
+    /* Corner Sites blue: links, focus, highlights. Main buttons are ink, as in the reference design. */
     --accent: #2448ff;
     --accent-hover: light-dark(#1735d9, #4566ff);
     --accent-ink: #ffffff;
-    --accent-text: light-dark(#2448ff, #95a5ff);
-    --accent-soft: light-dark(#eef1ff, #191e3b);
-    --focus: light-dark(#2448ff, #95a5ff);
+    --accent-text: light-dark(#2448ff, #9aabff);
+    --accent-soft: light-dark(#eceffe, #181c33);
+    --focus: light-dark(#2448ff, #9aabff);
+    /* A warm note used only inside gradients */
+    --ember: #e8913a;
 
-    /* Near-black bands (hero, process, footer) */
-    --deep: light-dark(#141414, #0a0a09);
-    --deep-2: light-dark(#1d1d1c, #141413);
-    --on-deep: #f1efe9;
-    --on-deep-2: #b9b6ad;
-    --on-deep-line: #34332f;
+    /* Ink panels (feature card, featured price) */
+    --deep: light-dark(#111111, #0b0b0a);
+    --deep-2: light-dark(#1c1c1b, #151514);
+    --on-deep: #ededea;
+    --on-deep-2: #a9a7a0;
+    --on-deep-line: #2f2e2b;
 
     /* Status */
-    --danger: light-dark(#b3261e, #ff8f85);
-    --danger-soft: light-dark(#fdeceb, #3a1613);
-    --success: light-dark(#17703f, #72d6a0);
-    --success-soft: light-dark(#e6f4ec, #0f2a1b);
-    --warning: light-dark(#8a5300, #f3c46f);
-    --warning-soft: light-dark(#fdf3e0, #33260c);
+    --danger: light-dark(#b4372d, #e88379);
+    --danger-soft: light-dark(#fbeceb, #351614);
+    --success: light-dark(#256b42, #6cc08d);
+    --success-soft: light-dark(#e8f3ec, #10261a);
+    --warning: light-dark(#8f560b, #e0a252);
+    --warning-soft: light-dark(#fbf1e2, #2f230d);
 
-    /* Elevation: layered, soft, colour-aware */
-    --shadow-1: 0 1px 2px light-dark(rgb(20 20 20 / 0.06), rgb(0 0 0 / 0.5));
+    /* Elevation: almost flat; hairlines do the work, a soft lift only where something floats */
+    --shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.4));
     --shadow-2:
-      0 1px 2px light-dark(rgb(20 20 20 / 0.05), rgb(0 0 0 / 0.45)),
-      0 4px 10px -2px light-dark(rgb(20 20 20 / 0.06), rgb(0 0 0 / 0.4)),
-      0 16px 32px -12px light-dark(rgb(20 20 20 / 0.1), rgb(0 0 0 / 0.5));
+      0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.45)),
+      0 16px 40px -20px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6));
     --shadow-3:
-      0 2px 4px rgb(0 0 0 / 0.08), 0 14px 28px -6px rgb(0 0 0 / 0.18), 0 48px 96px -24px rgb(0 0 0 / 0.45);
-    --highlight: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05));
-    /* The recommended price card is black in light mode; in dark mode it needs an accent edge to stand out. */
-    --featured-ring: light-dark(transparent, color-mix(in oklab, var(--accent) 70%, transparent));
+      0 2px 4px rgb(0 0 0 / 0.06), 0 18px 36px -10px rgb(0 0 0 / 0.2), 0 48px 96px -28px rgb(0 0 0 / 0.4);
+    --highlight: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.04));
+    /* The recommended price card is ink in light mode; in dark mode it needs an accent edge to stand out. */
+    --featured-ring: light-dark(transparent, color-mix(in oklab, var(--accent) 60%, transparent));
 
     /* Layout */
-    --gutter: clamp(16px, 5vw, 56px);
-    --section: clamp(64px, 9vw, 128px);
-    --header-h: 64px;
+    --gutter: clamp(20px, 5vw, 48px);
+    --section: clamp(88px, 10vw, 128px);
+    --header-h: 72px;
   }
 
   :root[data-theme="light"] {
@@ -105,10 +106,11 @@
   --radius-*: initial;
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 22px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
   --radius-full: 9999px;
 
   /* Motion: 150 to 300 ms, ease-out, and a spring for sheets */
@@ -203,9 +205,11 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-plex), var(--font-inter-tight), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-band: var(--band);
@@ -223,6 +227,7 @@
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-focus: var(--focus);
+  --color-ember: var(--ember);
   --color-deep: var(--deep);
   --color-deep-2: var(--deep-2);
   --color-on-deep: var(--on-deep);
@@ -272,21 +277,25 @@
     font-family: var(--font-arabic);
     line-height: 1.75;
   }
+  /* Headings: IBM Plex Sans Light, large and tightly set (the reference design's signature) */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.022em;
+    font-weight: 300;
+    letter-spacing: -0.028em;
     text-wrap: balance;
-    font-stretch: 104%;
   }
-  /* Never letter-space Arabic: it breaks the joins between letters */
+  /* Never letter-space Arabic: it breaks the joins between letters. Light Arabic needs a touch more weight. */
   :lang(ar) :is(h1, h2, h3, h4) {
     font-family: var(--font-arabic);
+    font-weight: 300;
     letter-spacing: 0;
     line-height: 1.3;
+  }
+  :lang(ar) :is(h3, h4) {
+    font-weight: 400;
   }
   p,
   li {
@@ -303,8 +312,8 @@
     border-radius: var(--radius-xs);
   }
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: color-mix(in oklab, var(--accent) 22%, transparent);
+    color: var(--ink);
   }
   [hidden] {
     display: none !important;
@@ -337,12 +346,70 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
   }
+  /* Small mono label in a soft pill: "PRICES", "PROCESS"... */
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    inline-size: fit-content;
+    border-radius: var(--radius-full);
+    background: color-mix(in oklab, var(--ink) 4.5%, transparent);
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--ink-3);
+  }
+  :lang(ar) .eyebrow {
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+  /* Mono figures and step numbers: "01", "Day 3" */
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  :lang(ar) .mono {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+  }
+  /* Hairline grid behind the closing call to action */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  /* Soft light that follows the pointer across a card (set by the Spotlight component) */
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      color-mix(in oklab, var(--ink) 5%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 500ms ease;
+    z-index: -1;
+  }
+  .spot:hover::after {
+    opacity: 1;
   }
   .num {
     font-variant-numeric: tabular-nums;
@@ -361,6 +428,195 @@
   }
   .rule {
     border-block-start: 1px solid var(--line);
+  }
+}
+
+/* Letters roll up on hover, one after another (see RollText). Screen readers get the plain text once. */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.3;
+}
+.roll-ch {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 14ms);
+}
+.roll-ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 100%;
+}
+a:hover .roll-ch,
+button:hover .roll-ch,
+a:focus-visible .roll-ch,
+button:focus-visible .roll-ch,
+.roll-group:hover .roll-ch {
+  transform: translateY(-100%);
+}
+/* Arrow nudge next to rolling labels */
+.nudge {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+a:hover .nudge,
+button:hover .nudge {
+  transform: translate(2px, -2px);
+}
+a:hover .nudge-x,
+button:hover .nudge-x {
+  transform: translateX(3px);
+}
+a:hover .nudge-x.flip-rtl:dir(rtl),
+button:hover .nudge-x.flip-rtl:dir(rtl) {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* Hero headline: each word blurs in, flashes the brand gradient, then settles to ink */
+@keyframes word-reveal {
+  0% {
+    filter: blur(28px);
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  50% {
+    filter: blur(12px);
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gradient-to-ink {
+  0% {
+    background-image: linear-gradient(
+      45deg,
+      var(--accent) 0%,
+      #7d93ff 32%,
+      var(--ember) 66%,
+      var(--accent) 100%
+    );
+    background-size: 300% 300%;
+    background-position: 0% 50%;
+  }
+  40% {
+    background-image: linear-gradient(
+      45deg,
+      var(--accent) 0%,
+      #7d93ff 32%,
+      var(--ember) 66%,
+      var(--accent) 100%
+    );
+    background-size: 300% 300%;
+    background-position: 100% 50%;
+  }
+  50%,
+  100% {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 100% 100%;
+    background-position: 0% 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    display: inline-block;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-block: 0.06em;
+    animation:
+      word-reveal 0.9s ease-out both,
+      gradient-to-ink 0.9s ease-in-out both;
+  }
+}
+/* Arabic letters must keep their colour through the joins, so Arabic words only blur in (no gradient). */
+@media (prefers-reduced-motion: no-preference) {
+  :lang(ar) .hero-word {
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    animation: word-reveal 0.9s ease-out both;
+  }
+}
+
+/* Thin flowing line under the header once the page scrolls */
+@keyframes gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.header-line {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--accent) 80%, transparent),
+    color-mix(in oklab, #7d93ff 80%, transparent) 30%,
+    color-mix(in oklab, var(--ember) 80%, transparent) 60%,
+    color-mix(in oklab, var(--accent) 80%, transparent)
+  );
+  background-size: 200% 100%;
+  filter: blur(2px);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header-line {
+    animation: gradient-flow 4s linear infinite;
+  }
+}
+
+/* Two rows of words drifting in opposite directions */
+@keyframes marquee-left {
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-left {
+    animation: marquee-left 42s linear infinite;
+  }
+  .marquee-right {
+    animation: marquee-right 36s linear infinite;
+  }
+  [dir="rtl"] .marquee-left {
+    animation-direction: reverse;
+  }
+  [dir="rtl"] .marquee-right {
+    animation-direction: reverse;
+  }
+}
+
+/* The slowly turning disc behind the hero scene */
+@keyframes orb-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb-rotate {
+    animation: orb-rotate 90s linear infinite;
   }
 }
 
@@ -395,7 +651,15 @@
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+}
+/* Blur and lift only, no fade: a title is always full contrast, even before it has scrolled into view. */
+@keyframes title-settle {
+  from {
+    filter: blur(10px);
+    transform: translateY(10px);
   }
 }
 @supports (animation-timeline: view()) {
@@ -403,7 +667,12 @@
     .reveal {
       animation: reveal-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 45%;
+    }
+    .title-reveal {
+      animation: title-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
     }
   }
 }
@@ -458,18 +727,102 @@
 }
 .faq-item[open] .faq-icon {
   transform: rotate(45deg);
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  color: var(--ink);
 }
 
 /* Native <dialog> mobile menu and bottom sheet */
-.menu-dialog::backdrop,
+.menu-dialog::backdrop {
+  background: transparent;
+}
 .sheet-dialog::backdrop {
-  background: rgb(10 10 9 / 0.55);
+  background: rgb(10 10 9 / 0.45);
+}
+/* Full-screen phone menu: wipes down, then the links rise one after another */
+@keyframes menu-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes menu-link {
+  from {
+    transform: translateY(110%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-dialog[open] {
+    animation: menu-wipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .menu-dialog[open] .menu-link {
+    animation: menu-link 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 60ms);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet-dialog[open] {
     animation: var(--animate-sheet-up);
   }
+}
+
+/* Header: see-through at the top of the page, frosted with a hairline once it scrolls. */
+.site-header {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--line);
+}
+@keyframes header-settle {
+  from {
+    background-color: transparent;
+    border-block-end-color: transparent;
+  }
+}
+@keyframes line-on {
+  to {
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-settle linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 60px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header .header-line {
+      animation:
+        gradient-flow 4s linear infinite,
+        line-on linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        60px 180px;
+    }
+  }
+}
+
+/* Footer wordmark: very large, fading into the page at the bottom edge */
+.footer-wordmark {
+  font-size: clamp(4.5rem, 19vw, 17.5rem);
+  margin-block-end: -0.08em;
+  color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--ink) 14%, transparent),
+    transparent 92%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Small uppercase, tracked button labels (price cards). Arabic keeps normal spacing so its letters stay joined. */
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+:lang(ar) .caps {
+  letter-spacing: 0;
+  font-size: 0.9375rem;
 }

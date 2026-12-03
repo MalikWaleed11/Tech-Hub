@@ -5,6 +5,7 @@ import { RatesProvider } from "@/components/site/currency";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
+import { Marquee } from "@/components/site/marquee";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { MockupSection } from "@/components/site/mockup-section";
 import { Prices } from "@/components/site/prices";
@@ -85,11 +86,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Promises />
+        <Marquee />
+        <About />
         <Work />
         <Prices rates={rates} />
         <Process />
-        <About />
+        <Promises />
         <Reviews reviews={reviews} />
         <MockupSection />
         <Faq />

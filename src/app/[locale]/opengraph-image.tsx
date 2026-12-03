@@ -5,7 +5,7 @@ import { WEBSITE_TYPES } from "@/config/pricing";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Corner Sites: websites for small businesses";
+export const alt = "Corner Sites: a website as good as your business";
 
 /*
   The image renderer shapes Arabic correctly but doesn't reorder MIXED-direction text, so each line is given as
@@ -13,14 +13,18 @@ export const alt = "Corner Sites: websites for small businesses";
 */
 const COPY = {
   en: {
-    title: ["I make websites for", "small businesses."],
-    line: (p: string) => ["Fixed prices from", p, "·", "You deal with me directly"],
+    title: ["A website as good", "as your business."],
+    line: (p: string) => ["FIXED PRICES FROM", p, "·", "YOU DEAL WITH ME DIRECTLY"],
   },
   ar: {
-    title: ["أصمم مواقع", "للأعمال الصغيرة"],
+    title: ["موقع يليق", "بنشاطك التجاري"],
     line: (p: string) => ["أسعار ثابتة تبدأ من", p, "·", "تتعامل معي مباشرة"],
   },
 };
+
+const PAPER = "#f5f4f0";
+const INK = "#111111";
+const MUTED = "#6b6a65";
 
 /** The preview image shown when the site is shared on WhatsApp, Instagram, X or LinkedIn. */
 export default async function OpenGraphImage({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,14 +32,14 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
   const lang = locale === "ar" ? "ar" : "en";
   const rtl = lang === "ar";
   const dir = join(process.cwd(), "src/assets/fonts");
-  const [archivo, inter, arabic] = await Promise.all([
-    readFile(join(dir, "archivo-800.woff")),
-    readFile(join(dir, "inter-500.woff")),
-    readFile(join(dir, "plex-arabic-700.woff")),
+  const [plex, mono, arabic] = await Promise.all([
+    readFile(join(dir, "plex-sans-300.woff")),
+    readFile(join(dir, "plex-mono-400.woff")),
+    readFile(join(dir, "plex-arabic-300.woff")),
   ]);
   const cheapest = `$${Math.min(...WEBSITE_TYPES.map((t) => t.price))}`;
   const c = COPY[lang];
-  const row = { display: "flex", flexDirection: rtl ? "row-reverse" : "row", gap: rtl ? 9 : 10 } as const;
+  const row = { display: "flex", flexDirection: rtl ? "row-reverse" : "row", gap: rtl ? 10 : 14 } as const;
 
   return new ImageResponse(
     <div
@@ -46,13 +50,28 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
         flexDirection: "column",
         justifyContent: "space-between",
         alignItems: rtl ? "flex-end" : "flex-start",
-        background: "#141414",
-        color: "#f1efe9",
-        padding: "72px 80px",
+        background: PAPER,
+        color: INK,
+        padding: "68px 80px 64px",
+        // A faint hairline grid, as behind the site's closing call to action
+        backgroundImage:
+          "linear-gradient(to right, rgba(17,17,17,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,17,0.04) 1px, transparent 1px)",
+        backgroundSize: "56px 56px",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: "Archivo", fontSize: 34 }}>
-        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+      <div
+        style={{
+          display: "flex",
+          flexDirection: rtl ? "row-reverse" : "row",
+          alignItems: "center",
+          gap: 16,
+          fontFamily: "Plex Mono",
+          fontSize: 22,
+          letterSpacing: 4,
+          color: MUTED,
+        }}
+      >
+        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
           <rect
             x="2.5"
             y="2.5"
@@ -60,7 +79,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             height="19"
             rx="4"
             fill="none"
-            stroke="#f1efe9"
+            stroke={INK}
             strokeOpacity="0.4"
             strokeWidth="1.75"
           />
@@ -72,23 +91,23 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             strokeLinecap="round"
           />
         </svg>
-        Corner Sites
+        CORNER SITES
       </div>
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: rtl ? "flex-end" : "flex-start",
-          fontFamily: rtl ? "Plex Arabic" : "Archivo",
-          fontSize: rtl ? 88 : 92,
+          fontFamily: rtl ? "Plex Arabic" : "Plex Sans",
+          fontSize: rtl ? 96 : 104,
           lineHeight: rtl ? 1.3 : 1.02,
-          letterSpacing: rtl ? 0 : -3,
+          letterSpacing: rtl ? 0 : -4,
         }}
       >
         {c.title.map((line) =>
           rtl ? (
             // One flex item per word, placed right to left, so the order never depends on the renderer.
-            <div key={line} style={{ display: "flex", flexDirection: "row-reverse", gap: 22 }}>
+            <div key={line} style={{ display: "flex", flexDirection: "row-reverse", gap: 26 }}>
               {line.split(" ").map((w) => (
                 <div key={w} style={{ display: "flex" }}>
                   {w}
@@ -111,25 +130,43 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           flexDirection: rtl ? "row-reverse" : "row",
         }}
       >
-        <div style={{ ...row, fontFamily: rtl ? "Plex Arabic" : "Inter", fontSize: 30, color: "#b9b6ad" }}>
+        <div
+          style={{
+            ...row,
+            fontFamily: rtl ? "Plex Arabic" : "Plex Mono",
+            fontSize: rtl ? 30 : 22,
+            letterSpacing: rtl ? 0 : 3,
+            color: MUTED,
+          }}
+        >
           {(rtl ? c.line(cheapest).flatMap((p) => p.split(" ")) : c.line(cheapest)).map((piece) => (
             <div
               key={piece}
-              style={piece.startsWith("$") ? { display: "flex", fontFamily: "Inter" } : { display: "flex" }}
+              style={
+                piece.startsWith("$") ? { display: "flex", fontFamily: "Plex Mono" } : { display: "flex" }
+              }
             >
               {piece}
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", width: 120, height: 12, background: "#2448ff", borderRadius: 6 }} />
+        <div
+          style={{
+            display: "flex",
+            width: 180,
+            height: 6,
+            borderRadius: 3,
+            backgroundImage: "linear-gradient(90deg, #2448ff, #7d93ff 40%, #e8913a)",
+          }}
+        />
       </div>
     </div>,
     {
       ...size,
       fonts: [
-        { name: "Archivo", data: archivo, weight: 800, style: "normal" },
-        { name: "Inter", data: inter, weight: 500, style: "normal" },
-        { name: "Plex Arabic", data: arabic, weight: 700, style: "normal" },
+        { name: "Plex Sans", data: plex, weight: 300, style: "normal" },
+        { name: "Plex Mono", data: mono, weight: 400, style: "normal" },
+        { name: "Plex Arabic", data: arabic, weight: 300, style: "normal" },
       ],
     },
   );

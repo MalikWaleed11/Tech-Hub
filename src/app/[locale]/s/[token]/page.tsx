@@ -55,11 +55,11 @@ export default async function StatusPage({ params }: { params: Promise<{ locale:
       <ClientMessages namespaces={["common", "status"]}>
         <main id="main" tabIndex={-1} className="container-page max-w-4xl py-10 outline-none sm:py-14">
           <div className="flex flex-col gap-3">
-            <p className="eyebrow flex items-center gap-2">
+            <p className="flex items-center gap-2 text-sm text-ink-3">
               <LockIcon size={14} />
               {t("privateNote")}
             </p>
-            <h1 className="text-4xl">{t("title", { ref: order.ref })}</h1>
+            <h1 className="text-5xl font-light leading-[1.02]">{t("title", { ref: order.ref })}</h1>
             <p className="text-lg text-ink-2">
               {view.clientName ? t("hello", { name: view.clientName }) : t("helloNoName")}
             </p>
@@ -80,9 +80,9 @@ export default async function StatusPage({ params }: { params: Promise<{ locale:
                     <span className="flex items-center">
                       <span
                         className={cn(
-                          "grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold",
+                          "grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[0.6875rem]",
                           i < current && "border-ink bg-ink text-bg",
-                          i === current && "border-accent bg-accent text-accent-ink",
+                          i === current && "border-ink text-ink ring-4 ring-ink/[0.07]",
                           i > current && "border-line-strong text-ink-3",
                         )}
                       >
@@ -119,7 +119,10 @@ export default async function StatusPage({ params }: { params: Promise<{ locale:
 
           <p
             role="status"
-            className={cn("mt-8 rounded-lg p-5 text-lg", closed ? "bg-band" : "bg-accent-soft")}
+            className={cn(
+              "mt-8 rounded-2xl border border-line p-6 text-lg",
+              closed ? "bg-band" : "bg-surface",
+            )}
           >
             {t(`now.${order.status}`, { hours: SITE.reply.hours, days: SITE.reply.days[locale] })}
           </p>
@@ -142,7 +145,7 @@ export default async function StatusPage({ params }: { params: Promise<{ locale:
                     >
                       <div>
                         <p className="font-semibold">{label as string}</p>
-                        <p className="num text-2xl font-bold">{usd(p.amountCents)}</p>
+                        <p className="num font-display text-3xl font-light">{usd(p.amountCents)}</p>
                       </div>
                       {p.status === "paid" && p.paidAt ? (
                         <Badge tone="success">{t("paid", { date: date(p.paidAt) })}</Badge>

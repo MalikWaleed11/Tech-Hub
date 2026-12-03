@@ -199,7 +199,7 @@ export function Playground() {
 
         <Card className="flex flex-col gap-4 p-6">
           <h3 className="text-lg">Animated total</h3>
-          <p className="font-display text-4xl font-bold">
+          <p className="font-display text-4xl font-light">
             <AnimatedNumber value={total} format={(n) => formatUsd(Math.round(n / 100) * 100)} />
           </p>
           <div className="flex gap-3">

@@ -10,7 +10,7 @@ export async function FocusHeader({ backLabel }: { backLabel?: string }) {
   const t = await getTranslations("common");
   const tn = await getTranslations("nav");
   return (
-    <header className="border-b border-line bg-bg">
+    <header className="border-b border-line bg-bg/85 backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
@@ -25,17 +25,14 @@ export async function FocusHeader({ backLabel }: { backLabel?: string }) {
           {backLabel ? (
             <Link
               href="/"
-              className="hidden min-h-11 items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-ink-2 hover:text-ink sm:inline-flex"
+              className="hidden min-h-11 items-center gap-1.5 rounded-full px-3 text-sm text-ink-2 hover:text-ink sm:inline-flex"
             >
               <ArrowLeftIcon size={16} className="flip-rtl" />
               {backLabel}
             </Link>
           ) : null}
-          <LangSwitch label={t("otherLangLabel")} text={t("otherLang")} className="hover:bg-ink/[0.06]" />
-          <ThemeToggle
-            className="hover:bg-ink/[0.06]"
-            labels={{ toDark: t("toDark"), toLight: t("toLight") }}
-          />
+          <LangSwitch label={t("otherLangLabel")} text={t("otherLang")} />
+          <ThemeToggle labels={{ toDark: t("toDark"), toLight: t("toLight") }} />
         </div>
       </div>
     </header>

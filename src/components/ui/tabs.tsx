@@ -13,7 +13,7 @@ export function TabsList({ className, ...props }: ComponentProps<typeof RTabs.Li
   return (
     <RTabs.List
       className={cn(
-        "inline-flex max-w-full gap-1 overflow-x-auto rounded-lg border border-line bg-band p-1 [scrollbar-width:none]",
+        "inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink/[0.045] p-1 [scrollbar-width:none]",
         className,
       )}
       {...props}
@@ -25,7 +25,7 @@ export function TabsTrigger({ className, ...props }: ComponentProps<typeof RTabs
   return (
     <RTabs.Trigger
       className={cn(
-        "min-h-11 shrink-0 rounded-md px-4 text-sm font-semibold text-ink-2 transition-[background-color,color,box-shadow] duration-150",
+        "min-h-11 shrink-0 rounded-full px-5 text-sm font-medium text-ink-2 transition-[background-color,color,box-shadow] duration-200",
         "hover:text-ink data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-1",
         "focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-focus",
         className,

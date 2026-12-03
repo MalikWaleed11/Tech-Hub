@@ -6,7 +6,8 @@ was captured from a fresh production build.
 
 - `round-1/` is **before** (the full set).
 - `round-2/` holds only the three screens round 2 was about.
-- `round-3/` is **after** (the full set).
+- `round-3/` is **after** that first loop (the full set), and **before** the redesign below.
+- `round-4/` is the **redesign**, in the look of the reference template (the full set).
 
 To capture a new round yourself, start the app (`pnpm build && pnpm start`), then run:
 
@@ -49,3 +50,32 @@ File names are `<screen>-<width>-<theme>.jpg`. The screens are: home, home in Ar
   and shortening the names would make them less clear.
 - **Featured price card:** its "Most businesses" badge puts its price slightly lower than the others.
   This is intentional, since it is the card meant to stand out.
+
+## Round 4: redesign in the reference template's look
+
+The whole product was restyled using the supplied template (`drminasamuel-main`) as the design reference,
+taking its look rather than its content.
+
+| Area                                                | Before                                                        | After                                                                                                                                                                                                                                |
+| --------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Palette                                             | White page, dark header, hero and process bands, blue buttons | Warm paper page, white cards with hairline borders, ink (near-black) pill buttons; the Corner Sites blue stays for links and highlights                                                                                              |
+| Type                                                | Archivo bold headings, Inter text                             | IBM Plex Sans Light headings, Inter Tight text, IBM Plex Mono labels and numbers; IBM Plex Sans Arabic for Arabic, so both languages share one family                                                                                |
+| Header                                              | Solid dark bar                                                | See-through at the top, frosted with a hairline and a thin flowing gradient line once you scroll; numbered nav links that roll on hover                                                                                              |
+| Hero                                                | Dark band, bold headline                                      | Two-line light headline whose words blur into focus; figures from the site's own settings (lowest price, mockup turnaround, reply time); the concept scene over a slowly turning colour field                                        |
+| New                                                 |                                                               | Two-row strip of business types and features; About with "how every project runs" and "at a glance" cards; a "Why Corner Sites" grid with one ink feature card; a closing call to action on a hairline grid; a large footer wordmark |
+| Cards                                               | Square-ish cards with shadows                                 | 16 px radius, hairline borders, a soft light that follows the pointer; numbered mono labels                                                                                                                                          |
+| Prices                                              | Bold prices, check-mark lists                                 | Light prices, dot lists, small uppercase tracked buttons                                                                                                                                                                             |
+| Order flow, status page, admin, emails, share image | Old palette and bold headings                                 | Same new tokens and light headings throughout                                                                                                                                                                                        |
+| Copy                                                |                                                               | Rewritten in English and Arabic: sharper, still first person, every claim backed by what the system does                                                                                                                             |
+
+Problems found while checking the redesign, all fixed before these screenshots:
+
+- The hero headline wrapped onto four lines: it now spans the full width on two.
+- The hero figures overlapped in Arabic: each figure now stays on one line and the row wraps.
+- The phone mock-up had a very thick bezel: its sizes were measured against the screen instead of the phone.
+- The "Most businesses" badge overlapped the card title: it now has its own row.
+- Section titles faded up from 15% opacity, which failed contrast checks before they scrolled in: they now only blur into focus.
+- Two greys and the success green were just under 4.5:1 contrast in places: all are now at least 5:1.
+
+Left out on purpose: the template's smooth-scroll library, custom cursor and hidden scrollbar (they cost speed
+and accessibility), and its floating form labels (labels stay above fields, as the original brief asked).

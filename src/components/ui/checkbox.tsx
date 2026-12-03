@@ -42,9 +42,9 @@ export function Checkbox({
         checked={locked ? true : props.checked}
         disabled={locked || props.disabled}
         className={cn(
-          "mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-xs border-[1.5px] border-line-strong bg-surface",
+          "mt-0.5 grid size-5.5 shrink-0 place-items-center rounded-[6px] border-[1.5px] border-line-strong bg-surface",
           "transition-colors duration-150 group-hover:border-ink-2",
-          "data-[state=checked]:border-accent data-[state=checked]:bg-accent data-[state=checked]:text-accent-ink",
+          "data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-bg",
           "disabled:opacity-100 data-[disabled]:data-[state=checked]:border-ink-3 data-[disabled]:data-[state=checked]:bg-ink-3",
           "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus",
         )}

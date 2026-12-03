@@ -36,7 +36,7 @@ export function DialogContent({
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <RDialog.Title className="font-display text-xl font-bold">{title}</RDialog.Title>
+            <RDialog.Title className="font-display text-xl font-light">{title}</RDialog.Title>
             {description ? (
               <RDialog.Description className="text-sm text-ink-2">{description}</RDialog.Description>
             ) : (
@@ -93,7 +93,7 @@ export function SheetContent({
         ) : null}
         <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-4">
           <div className="flex flex-col gap-1">
-            <RDialog.Title className="font-display text-lg font-bold">{title}</RDialog.Title>
+            <RDialog.Title className="font-display text-lg font-light">{title}</RDialog.Title>
             {description ? (
               <RDialog.Description className="text-sm text-ink-2">{description}</RDialog.Description>
             ) : (

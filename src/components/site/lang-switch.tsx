@@ -17,7 +17,7 @@ export function LangSwitch({ label, text, className }: { label: string; text: st
       lang={other}
       aria-label={label}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold opacity-85 transition hover:bg-white/10 hover:opacity-100",
+        "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-ink-2 transition-colors hover:bg-ink/[0.05] hover:text-ink",
         other === "ar" ? "font-arabic" : "font-sans",
         className,
       )}

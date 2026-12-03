@@ -73,7 +73,7 @@ export function AdminShell({
       <aside className="sticky top-0 hidden h-dvh flex-col border-e border-line bg-surface px-3 py-4 lg:flex">
         <Link
           href="/admin"
-          className="mb-6 flex items-center gap-2.5 px-3 py-1 font-display text-lg font-bold"
+          className="mb-6 flex items-center gap-2.5 px-3 py-1 text-[1.0625rem] font-semibold tracking-tight"
         >
           <LogoMark /> Admin
         </Link>
@@ -102,7 +102,7 @@ export function AdminShell({
               {badges[n.href] ? (
                 <span
                   className={cn(
-                    "num rounded-full px-2 text-xs font-bold",
+                    "num rounded-full px-2 text-xs font-semibold",
                     n.href === "/admin/alerts" ? "bg-danger text-white" : "bg-accent text-accent-ink",
                   )}
                 >
@@ -126,7 +126,7 @@ export function AdminShell({
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur lg:hidden">
-          <Link href="/admin" className="flex items-center gap-2 font-display font-bold">
+          <Link href="/admin" className="flex items-center gap-2 font-semibold tracking-tight">
             <LogoMark /> Admin
           </Link>
           <div className="flex items-center">
@@ -162,7 +162,7 @@ export function AdminShell({
               <n.icon size={20} />
               {n.label}
               {badges[n.href] ? (
-                <span className="num absolute end-[22%] top-1 rounded-full bg-danger px-1.5 text-[10px] font-bold text-white">
+                <span className="num absolute end-[22%] top-1 rounded-full bg-danger px-1.5 text-[10px] font-semibold text-white">
                   {badges[n.href]}
                 </span>
               ) : null}

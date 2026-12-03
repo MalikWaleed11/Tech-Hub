@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Corner Sites",
     "title": "Corner Sites · Websites for small businesses",
-    "description": "I design and build fast websites for restaurants, salons, clinics, gyms and shops. Fixed prices, paid through PayPal, and you deal with me directly."
+    "description": "I design and build fast, phone-first websites for restaurants, clinics, salons, gyms and shops. One fixed price, paid in US dollars through PayPal, and you deal with me directly."
   },
   "common": {
     "close": "Close",
@@ -46,71 +46,120 @@
   },
   "hero": {
     "eyebrow": "Independent web designer · Saudi Arabia",
-    "title": "I make websites for small businesses.",
-    "pitch": "Restaurants, salons, clinics, gyms and shops. If you have customers but no proper website, or one that's slow and painful on a phone, I'll build you a better one. Fixed price, and you deal with me directly the whole way.",
+    "line1": "A website as good",
+    "line2": "as your business.",
+    "pitch": "Restaurants, clinics, salons, gyms and shops. I design and build fast, phone-first websites that make it easy for customers to book, order or get in touch. One fixed price, and you deal with me directly from the first message to launch.",
     "cta": "Start your order",
-    "secondary": "Or get a free homepage mockup first",
-    "assure1": "Price fixed before I start",
-    "assure2": "Nothing to pay until I approve your order",
-    "assure3": "Half at the start, half at launch",
+    "secondary": "Get a free homepage mockup",
+    "factPrice": "Fixed price, agreed up front",
+    "factMockupValue": "{days} days",
+    "factMockup": "Free homepage mockup",
+    "factReplyValue": "{hours} h",
+    "factReply": "Reply time, {days}",
     "sceneLabel": "A concept website for a restaurant, shown on a laptop and a phone"
   },
   "promises": {
-    "title": "What you can count on",
+    "eyebrow": "Why Corner Sites",
+    "title": "Everything a small business site should be.",
+    "featureTitle": "Designed for the phone in your customer's hand.",
+    "featureText": "Most visitors arrive on a phone, often from Instagram or Google Maps. I design for that screen first, then make it work just as well on a laptop.",
     "items": [
       {
         "title": "One fixed price",
-        "text": "You see the full price before you order. It doesn't grow halfway through."
+        "text": "You see the full price before you order, and it doesn't grow halfway through."
       },
       {
         "title": "You talk to me",
-        "text": "No sales team, no account manager. The person you message is the person building your site."
+        "text": "No sales team or account manager. You message the person who builds your site."
       },
       {
-        "title": "Made for phones",
-        "text": "Most of your customers will visit on a phone, so I design for phones first."
+        "title": "Half after I approve",
+        "text": "Nothing is charged when you order. Half after I approve it, half when your site goes live."
       },
       {
         "title": "It's yours",
-        "text": "The domain and the site belong to you. If you ever leave, I hand everything over."
+        "text": "The domain and the site belong to you. If you ever move on, I hand everything over."
+      },
+      {
+        "title": "Arabic and English",
+        "text": "Add a second language and every page comes in both, with Arabic laid out right to left properly."
+      },
+      {
+        "title": "Built to load fast",
+        "text": "Lightweight pages that open quickly, even on a slow mobile connection."
       }
     ]
   },
   "about": {
     "eyebrow": "About",
-    "title": "It's just me. No agency.",
-    "p1": "Corner Sites is one person: me. I design and build every site myself, so nothing gets lost between a salesperson, a designer and a developer. You message me and you talk to me.",
-    "p2": "I keep it simple. You get a fixed price before I start, you can see a free homepage mockup before you pay anything, and your site loads fast and works on every phone.",
-    "p3": "Not sure what you need? Ask. I'll tell you honestly, even if the answer is that a one-page site is enough."
+    "title": "It's just me, and that's the point.",
+    "body": "Corner Sites is one person: me. I design and build every site myself, so nothing gets lost between a salesperson, a designer and a developer. The person you message is the person doing the work.",
+    "points": [
+      "A fixed price before I start, never a surprise invoice.",
+      "A free homepage mockup before you pay anything.",
+      "Honest advice, even when the answer is a simpler, cheaper site."
+    ],
+    "howTitle": "How every project runs",
+    "how": [
+      {
+        "title": "Brief",
+        "text": "A short chat about your business and what customers should do on your site."
+      },
+      {
+        "title": "Design",
+        "text": "Your homepage design first, with {rounds} rounds of changes included."
+      },
+      {
+        "title": "Build",
+        "text": "Every page built and tested on phones and laptops."
+      },
+      {
+        "title": "Launch",
+        "text": "Your site goes live, and I show you how to update it."
+      }
+    ],
+    "glanceTitle": "At a glance",
+    "glance": {
+      "based": "Based in",
+      "basedValue": "{location}",
+      "works": "Works with",
+      "worksValue": "Restaurants, clinics, salons, gyms, shops",
+      "languages": "Languages",
+      "languagesValue": "Arabic and English",
+      "replies": "Replies",
+      "repliesValue": "Within {hours} hours, {days}",
+      "payments": "Payments",
+      "paymentsValue": "US dollars through PayPal"
+    }
   },
   "work": {
     "eyebrow": "Work",
-    "title": "Some of my designs",
-    "intro": "These are concept sites I made to show how I work. Real client projects will appear here once they're live.",
+    "title": "Concept work that shows how I think.",
+    "intro": "Three concept sites I designed to show my approach. Real client projects will appear here, with permission, once they're live.",
     "real": "Client project",
     "viewCase": "Read the case study",
     "items": [
       {
         "name": "Ember & Salt",
         "kind": "Restaurant",
-        "text": "Menu, table booking and WhatsApp ordering on one fast page."
+        "text": "Built around one job: getting a table booked or an order sent on WhatsApp in seconds."
       },
       {
         "name": "Bright Smile Dental",
         "kind": "Clinic",
-        "text": "Online appointment requests and a clear list of treatments and prices."
+        "text": "Calm and trustworthy, with clear treatment prices and appointment requests that take a minute."
       },
       {
         "name": "Iron Yard Gym",
         "kind": "Fitness",
-        "text": "Class timetable, membership prices and a free-trial sign-up."
+        "text": "Class timetable, membership prices and a free-trial sign-up, all one tap from the first screen."
       }
     ]
   },
   "prices": {
-    "eyebrow": "Prices",
-    "title": "Prices you can plan around",
-    "intro": "Every price is fixed and agreed before I start. Pick the closest match and add what you need. Want something that isn't here? Message me and I'll give you a fixed price.",
+    "eyebrow": "Pricing",
+    "title": "Clear prices, fixed before I start.",
+    "intro": "Pick the closest match, add what you need, and see your total before you send anything. Need something that isn't listed? Message me and I'll quote a fixed price.",
     "groupsLabel": "Website types",
     "from": "From",
     "days": "Ready in about {days} days",
@@ -118,8 +167,8 @@
     "chooseLabel": "Choose this: {name}",
     "recommended": "Most businesses",
     "includes": "Includes {items}",
-    "extrasTitle": "Extras",
-    "extrasIntro": "Add any of these to your order. Tap the info icon for a plain explanation.",
+    "extrasTitle": "Add-ons",
+    "extrasIntro": "Add any of these to your order. Tap the info icon for a plain-language explanation.",
     "extraPage": "Extra page",
     "each": "{price} each",
     "perMonth": "{price} / month",
@@ -136,28 +185,28 @@
   },
   "process": {
     "eyebrow": "Process",
-    "title": "How a project goes",
-    "intro": "This is a typical business website. Smaller sites go faster.",
+    "title": "From first message to launch in four steps.",
+    "intro": "A typical business website takes about two weeks. Smaller sites go faster.",
     "steps": [
       {
         "day": "Day 1",
-        "title": "A quick chat",
-        "text": "You tell me about your business and what you want people to do on your site. I confirm the price and send the deposit link."
+        "title": "A short brief",
+        "text": "You tell me about your business and what customers should do on your site. I confirm the price and send the deposit link."
       },
       {
         "day": "Day 3",
-        "title": "First design",
-        "text": "I send you the homepage design. You tell me what you like and what to change."
+        "title": "Your first design",
+        "text": "I send your homepage design. You tell me what you like and what to change."
       },
       {
         "day": "Day 10",
         "title": "I build it",
-        "text": "I build every page and test it on phones and laptops. You can follow along on your status page."
+        "text": "Every page, tested on phones and laptops. You can follow along on your private status page."
       },
       {
         "day": "Day 14",
-        "title": "It goes live",
-        "text": "Your site launches, you pay the second half, and I show you how to update it yourself."
+        "title": "Launch",
+        "text": "Your site goes live, you pay the second half, and I show you how to update it yourself."
       }
     ]
   },
@@ -168,7 +217,7 @@
   },
   "faq": {
     "eyebrow": "Questions",
-    "title": "Questions people ask",
+    "title": "Good questions, straight answers.",
     "askText": "Can't find your question? Ask me directly. I reply within {hours} hours, {days}.",
     "askCta": "Message me on Discord",
     "items": [
@@ -215,13 +264,13 @@
     ]
   },
   "closer": {
-    "title": "Got a business that needs a website?",
-    "text": "Build your order in two minutes. Nothing is charged until I approve it.",
+    "title": "Ready when you are.",
+    "text": "Build your order in about two minutes and see the exact price. Nothing is charged until I approve it.",
     "cta": "Start your order",
     "secondary": "Message me on Discord"
   },
   "footer": {
-    "tagline": "Websites for small businesses, designed and built by one person.",
+    "tagline": "Fast, phone-first websites for small businesses, designed and built by one person.",
     "contact": "Contact",
     "discord": "Discord",
     "email": "Email",
@@ -244,10 +293,10 @@
   },
   "mockup": {
     "eyebrow": "Free mockup",
-    "title": "Not sure yet? Get a free homepage mockup.",
-    "intro": "Tell me about your business and I'll design your new homepage for free, usually within {days} days. If you like it, I'll give you a fixed price. If not, no hard feelings.",
-    "bullet1": "You see it before paying anything",
-    "bullet2": "I'll be honest about what you actually need",
+    "title": "Not ready to commit? See your homepage first.",
+    "intro": "Tell me about your business and I'll design your new homepage for free, usually within {days} days. If you like it, I'll quote a fixed price. If not, no hard feelings.",
+    "bullet1": "Real work for your business before you pay anything",
+    "bullet2": "Honest advice about what you actually need",
     "bullet3": "If you go ahead, the price is fixed",
     "direct": "Prefer to message me directly?",
     "name": "Your name",
@@ -504,5 +553,32 @@
     "reviewSubmit": "Send review",
     "reviewThanks": "Thank you! Your review is saved.",
     "reviewDone": "You've already left a review. Thank you!"
+  },
+  "marquee": {
+    "label": "Who I build for, and what their sites do",
+    "rowA": [
+      "Restaurants",
+      "Cafés",
+      "Dental clinics",
+      "Salons",
+      "Barbers",
+      "Gyms",
+      "Studios",
+      "Shops",
+      "Event venues",
+      "Photographers"
+    ],
+    "rowB": [
+      "Table booking",
+      "WhatsApp ordering",
+      "Online appointments",
+      "Menus and price lists",
+      "Class timetables",
+      "Online payments",
+      "Arabic and English",
+      "Google Maps",
+      "Instagram feeds",
+      "Fast on every phone"
+    ]
   }
 }

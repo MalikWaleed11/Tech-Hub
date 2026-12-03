@@ -87,7 +87,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           </p>
         </div>
         <div className="flex flex-col items-start sm:items-end">
-          <p className="num font-display text-3xl font-bold">{usd(order.totalCents)}</p>
+          <p className="num font-display text-3xl font-light">{usd(order.totalCents)}</p>
           <p className="num text-sm text-ink-3">
             Deposit {usd(order.depositCents)} · at launch {usd(order.finalCents)}
           </p>

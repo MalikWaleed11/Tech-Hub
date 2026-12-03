@@ -70,14 +70,14 @@ export function StepWebsite({
     >
       {GROUPS.map((g) => (
         <section key={g.id} aria-labelledby={`grp-${g.id}`} className="flex flex-col gap-3">
-          <h2 id={`grp-${g.id}`} className="font-sans text-sm font-semibold tracking-normal text-ink-3">
+          <h2 id={`grp-${g.id}`} className="mono font-normal text-ink-3">
             {g.name[locale]}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {WEBSITE_TYPES.filter((w) => w.group === g.id).map((w) => (
               <RadioCard key={w.id} value={w.id} id={`type-${w.id}`} className="pe-12">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-lg font-bold">{w.name[locale]}</span>
+                  <span className="font-display text-xl font-light">{w.name[locale]}</span>
                   {"recommended" in w && w.recommended ? (
                     <Badge tone="accent">{t("recommended")}</Badge>
                   ) : null}
@@ -197,7 +197,7 @@ export function StepExtras({
             >
               <MinusIcon size={18} />
             </button>
-            <output aria-live="polite" className="num w-12 text-center font-display text-xl font-bold">
+            <output aria-live="polite" className="num w-12 text-center font-display text-2xl font-light">
               {selection.extraPages}
             </output>
             <button
@@ -427,7 +427,7 @@ export function StepReview({
             t("next4", { final: usd(quote.finalCents) }),
           ].map((line, i) => (
             <li key={line} className="flex items-start gap-3">
-              <span className="num grid size-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-bg">
+              <span className="num grid size-6 shrink-0 place-items-center rounded-full bg-ink font-mono text-[0.6875rem] text-bg">
                 {i + 1}
               </span>
               <span className="pt-px">{line}</span>
@@ -471,14 +471,14 @@ function ReviewRow({
 }) {
   return (
     <div className="flex flex-col gap-2 p-5 sm:flex-row sm:gap-6">
-      <dt className="w-32 shrink-0 text-sm font-semibold text-ink-3">{label}</dt>
+      <dt className="w-32 shrink-0 text-sm text-ink-3">{label}</dt>
       <dd className="flex flex-1 flex-col gap-2 sm:flex-row sm:justify-between sm:gap-6">
         <div>{children}</div>
         <button
           type="button"
           onClick={onEdit}
           aria-label={editLabel}
-          className="min-h-11 rounded-md px-2 text-sm font-semibold text-accent-text hover:bg-accent-soft sm:-me-2"
+          className="min-h-11 rounded-full px-3 text-sm font-medium text-accent-text hover:bg-accent-soft sm:-me-2"
         >
           {edit}
         </button>

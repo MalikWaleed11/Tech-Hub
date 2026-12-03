@@ -74,7 +74,7 @@ export default async function Dashboard() {
           const inner = (
             <>
               <p className="text-sm font-medium text-ink-2">{t.label}</p>
-              <p className="num font-display text-2xl font-bold sm:text-3xl">{t.value}</p>
+              <p className="num font-display text-2xl font-light sm:text-3xl">{t.value}</p>
               <p className="text-xs text-ink-3">{t.note}</p>
             </>
           );
@@ -105,7 +105,7 @@ export default async function Dashboard() {
                 href={`/admin/orders?filter=${st}`}
                 className="flex flex-col gap-1 rounded-lg border border-line bg-surface p-4 hover:border-line-strong"
               >
-                <span className="num font-display text-2xl font-bold">{s.counts[st] ?? 0}</span>
+                <span className="num font-display text-2xl font-light">{s.counts[st] ?? 0}</span>
                 <span className="text-sm text-ink-2">{STATUS_LABEL[st]}</span>
               </Link>
             </li>

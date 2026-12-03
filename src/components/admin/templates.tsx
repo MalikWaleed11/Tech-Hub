@@ -15,7 +15,7 @@ export function MessageTemplates({
   const [value, setValue] = useState(initial);
   return (
     <Tabs value={value} onValueChange={setValue}>
-      <TabsList aria-label="Message templates" className="mb-3 flex w-full flex-wrap">
+      <TabsList aria-label="Message templates" className="mb-3 flex w-full flex-wrap rounded-2xl!">
         {templates.map((t) => (
           <TabsTrigger key={t.id} value={t.id} className="text-xs sm:text-sm">
             {t.label}

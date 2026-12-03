@@ -92,7 +92,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
                 {name} · {cls}
               </code>
               <p
-                className={`${cls} ${["text-5xl", "text-4xl", "text-3xl", "text-2xl", "text-xl"].includes(cls) ? "font-display font-bold tracking-tight" : ""}`}
+                className={`${cls} ${["text-5xl", "text-4xl", "text-3xl", "text-2xl", "text-xl"].includes(cls) ? "font-display font-light tracking-tight" : ""}`}
               >
                 {sample}
               </p>
@@ -100,7 +100,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
           ))}
           <div className="grid gap-2 py-4 sm:grid-cols-[160px_1fr] sm:items-baseline">
             <code className="text-sm text-ink-3">Arabic</code>
-            <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold">
+            <p lang="ar" dir="rtl" className="font-arabic text-3xl font-light">
               أصمم مواقع للأعمال الصغيرة
             </p>
           </div>
