@@ -76,6 +76,10 @@ Problems found while checking the redesign, all fixed before these screenshots:
 - The "Most businesses" badge overlapped the card title: it now has its own row.
 - Section titles faded up from 15% opacity, which failed contrast checks before they scrolled in: they now only blur into focus.
 - Two greys and the success green were just under 4.5:1 contrast in places: all are now at least 5:1.
+- On a slow machine a headline word could become visible late while still blurred, and Chrome measured it with
+  its blur halo as the page's largest paint, so Lighthouse put the Arabic home page at 4–8 s. The words now start
+  faint and soft rather than invisible, so they count at the first paint.
+- The "Menu" label sat against the top edge of the full-screen phone menu: it is now centred in its row.
 
 Left out on purpose: the template's smooth-scroll library, custom cursor and hidden scrollbar (they cost speed
 and accessibility), and its floating form labels (labels stay above fields, as the original brief asked).
