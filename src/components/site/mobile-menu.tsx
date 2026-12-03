@@ -48,7 +48,7 @@ export function MobileMenu({
       >
         <div className="container-page flex h-full flex-col pb-8 safe-bottom">
           <div className="flex h-[var(--header-h)] items-center justify-between">
-            <span className="eyebrow">{labels.menu}</span>
+            <span className="eyebrow self-center">{labels.menu}</span>
             <button
               type="button"
               className="-me-2 grid size-11 place-items-center rounded-full hover:bg-ink/[0.05]"
