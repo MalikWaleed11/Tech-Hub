@@ -168,7 +168,7 @@ Do the checklist in section 5 in order. In short:
 
 1. The code goes to a private GitHub repository.
 2. A Vercel project is created from that repository.
-3. The database (Neon) and file storage (Blob) are added from inside Vercel.
+3. The database (Neon) and file storage (Blob) are connected to it.
 4. You fill in the environment variables (the secret settings) in Vercel.
 5. You deploy. Database migrations run automatically on every deploy.
 
@@ -201,23 +201,25 @@ so Claude can push changes there.
       On a free GitHub account this rule works for public repositories. If you make the repository
       private, GitHub may ask for a paid plan before it enforces rules there; it shows a notice on the
       ruleset page if so.
-### B. Vercel (hosting)
+### B. Vercel (hosting) (done)
 
-- [ ] Go to https://vercel.com/signup and choose **Continue with GitHub**.
-- [ ] Upgrade to **Pro**: avatar menu → **Settings** → **Billing** → **Upgrade to Pro**. Pro allows
-      commercial use; the free Hobby plan does not.
-- [ ] **Add New…** → **Project** → find `Tech-Hub` → **Import**. Vercel detects Next.js by itself.
-      Don't press Deploy yet. First do C to G, then come back.
+The project `tech-hub` in your Vercel team is connected to the GitHub repository, and every push to
+`main` deploys. The site's address is **https://corner-sites.vercel.app**.
 
-### C. Database and file storage (inside Vercel)
+- [ ] **Decide on Pro.** The team is on the free Hobby plan. Vercel's terms only allow Hobby for
+      non-commercial use, so once you take paid orders, upgrade: avatar menu → **Settings** → **Billing**
+      → **Upgrade to Pro**. Hobby also only allows scheduled jobs once a day, so a failed alert is
+      retried daily instead of hourly. After upgrading, change `"17 6 * * *"` to `"17 * * * *"` in
+      `vercel.json` to retry hourly again.
 
-- [ ] In the project: **Storage** → **Create Database** → **Neon** → region **Frankfurt (fra1)** (the
-      site runs there too) → **Create** → connect it to the project for all environments. This fills in
-      `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for you. If the dialog offers a separate database
-      branch for each Preview deployment, turn it on, so test deployments never touch real orders.
-- [ ] **Storage** → **Create** → **Blob** → **Create** → connect it to the project. This fills in
-      `BLOB_READ_WRITE_TOKEN` and turns on file uploads: logos and photos on the client status page and on
-      the free-mockup form. Files are private; only you can open them from the admin.
+### C. Database and file storage (done)
+
+- The database is a Neon project called `corner-sites` in Frankfurt, with two branches: `production`
+  for real orders and `preview` for test deployments, so tests never touch real orders. Its connection
+  strings are set in Vercel as `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
+- File storage is a private Vercel Blob store called `corner-sites-files`, connected to the project
+  (`BLOB_READ_WRITE_TOKEN`). It holds logos and photos from the status page and the free-mockup form.
+  Only you can open them from the admin.
 
 ### D. Your own secrets
 
@@ -232,15 +234,16 @@ openssl rand -base64 32
 - [ ] In Vercel: project → **Settings** → **Environment Variables**. Add each one for
       **Production** and **Preview**:
       `STATUS_LINK_SECRET`, `BETTER_AUTH_SECRET`, `CRON_SECRET`, `IP_HASH_SALT`.
-- [ ] Also add `APP_URL` = `https://<your-project>.vercel.app` (no slash at the end).
+- `APP_URL` is already set to `https://corner-sites.vercel.app` for Production. Preview deployments
+  use their own address automatically.
 
 ### E. Admin sign-in (GitHub)
 
-- [ ] Go to https://github.com/settings/developers → **OAuth Apps** → **New OAuth App**. - Application name: `Corner Sites admin` - Homepage URL: `https://<your-project>.vercel.app` - Authorization callback URL: `https://<your-project>.vercel.app/api/auth/callback/github` - Click **Register application**.
+- [ ] Go to https://github.com/settings/developers → **OAuth Apps** → **New OAuth App**. - Application name: `Corner Sites admin` - Homepage URL: `https://corner-sites.vercel.app` - Authorization callback URL: `https://corner-sites.vercel.app/api/auth/callback/github` - Click **Register application**.
 - [ ] Copy the **Client ID** → Vercel variable `GITHUB_CLIENT_ID`.
 - [ ] Click **Generate a new client secret**, copy it straight away → Vercel variable `GITHUB_CLIENT_SECRET`.
-- [ ] Open `https://api.github.com/users/<your-github-username>` and copy the number next to `"id"`
-      → Vercel variable `ADMIN_GITHUB_ID`. Only this GitHub account can ever sign in to the admin.
+- `ADMIN_GITHUB_ID` is already set to your GitHub account's number. Only that account can ever sign
+  in to the admin.
 
 ### F. Alerts
 
@@ -260,13 +263,13 @@ openssl rand -base64 32
       alerts.
 - [ ] **API Keys** → **Create API Key** → permission **Sending access** → copy → Vercel variable
       `RESEND_API_KEY`.
-- [ ] Add `EMAIL_FROM` = `Corner Sites <onboarding@resend.dev>` and `CLIENT_EMAILS_ENABLED` = `false`.
-      Change both after the domain step in K.
+- `EMAIL_FROM` = `Corner Sites <onboarding@resend.dev>` and `CLIENT_EMAILS_ENABLED` = `false` are
+  already set. Change both after the domain step in K.
 
 ### G. Spam protection (Cloudflare Turnstile, free)
 
 - [ ] Sign up at https://dash.cloudflare.com → **Turnstile** → **Add widget**.
-      Name `Corner Sites`, hostname `<your-project>.vercel.app`, mode **Managed** → **Create**.
+      Name `Corner Sites`, hostname `corner-sites.vercel.app`, mode **Managed** → **Create**.
 - [ ] Copy the **Site Key** → Vercel variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 - [ ] Copy the **Secret Key** → Vercel variable `TURNSTILE_SECRET_KEY`.
 
@@ -292,7 +295,7 @@ openssl rand -base64 32
       alerts (checked December 2026: 50 monitors, a check every 5 minutes). 1. In Discord, make a second webhook for the same private channel (**Server Settings** →
       **Integrations** → **Webhooks** → **New Webhook** → **Copy Webhook URL**). A separate webhook
       makes it clear which messages come from the uptime monitor. 2. Sign up at https://uptimerobot.com. Open **Integrations** → **Discord** → paste the webhook URL →
-      save it. 3. **New monitor** → type **HTTP(s)** → URL `https://<your-project>.vercel.app/api/health` → every
+      save it. 3. **New monitor** → type **HTTP(s)** → URL `https://corner-sites.vercel.app/api/health` → every
       5 minutes → under alert contacts, tick **Discord** (and your email as a backup) → **Create**. 4. Use the plain `/api/health`, not `?deep=1`: the plain check never wakes the database, so it costs
       nothing.
 - [ ] **Errors (optional):** at https://sentry.io create a **Next.js** project, copy its **DSN** → Vercel

@@ -32,6 +32,18 @@ describe("environment checks", () => {
     expect(() => env()).toThrow(/DISCORD_WEBHOOK_URL is required in production/);
   });
 
+  test("a preview deployment without APP_URL uses its own branch address", () => {
+    const { APP_URL: _unused, ...rest } = base;
+    setEnv({ ...rest, VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "site-git-fix-team.vercel.app" });
+    expect(env().APP_URL).toBe("https://site-git-fix-team.vercel.app");
+  });
+
+  test("production never guesses its address", () => {
+    const { APP_URL: _unused, ...rest } = base;
+    setEnv({ ...rest, VERCEL_ENV: "production", VERCEL_URL: "site-abc.vercel.app" });
+    expect(() => env()).toThrow(/APP_URL/);
+  });
+
   test("short secrets are rejected, and the error never prints secret values", () => {
     setEnv({ ...base, STATUS_LINK_SECRET: "too-short-secret" });
     try {

@@ -22,7 +22,7 @@ import {
  *
  *   order saved  ->  rows inserted as "pending" in the same transaction
  *                ->  sent right after the response (inline, 2 quick tries)
- *                ->  anything still failing is retried by the hourly job with growing gaps
+ *                ->  anything still failing is retried by the scheduled job (daily on Hobby, hourly on Pro)
  *                ->  after 6 tries it's "dead" and shows as a red banner in the admin
  */
 

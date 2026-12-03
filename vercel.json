@@ -3,7 +3,7 @@
   "buildCommand": "pnpm vercel-build",
   "regions": ["fra1"],
   "crons": [
-    { "path": "/api/cron/notifications", "schedule": "17 * * * *" },
+    { "path": "/api/cron/notifications", "schedule": "17 6 * * *" },
     { "path": "/api/cron/daily", "schedule": "40 0 * * *" }
   ]
 }

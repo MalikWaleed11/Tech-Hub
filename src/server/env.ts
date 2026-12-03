@@ -63,11 +63,21 @@ const schema = z
 
 export type Env = z.infer<typeof schema>;
 
+/**
+ * Every Vercel preview deployment has its own address. Unless APP_URL is set for Preview, a preview uses
+ * its branch address, so its status links and admin sign-in stay on the preview instead of the live site.
+ */
+function withPreviewAddress(src: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  if (src.VERCEL_ENV !== "preview" || src.APP_URL) return src;
+  const host = src.VERCEL_BRANCH_URL || src.VERCEL_URL;
+  return host ? { ...src, APP_URL: `https://${host}` } : src;
+}
+
 let cached: Env | undefined;
 
 export function env(): Env {
   if (cached) return cached;
-  const parsed = schema.safeParse(process.env);
+  const parsed = schema.safeParse(withPreviewAddress(process.env));
   if (!parsed.success) {
     const problems = parsed.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n");
     throw new Error(
