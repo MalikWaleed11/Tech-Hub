@@ -102,13 +102,13 @@ jobs:
         run: pnpm e2e
       - if: ${{ inputs.update_screenshots }}
         run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots=all
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ inputs.update_screenshots }}
         with:
           name: ci-screenshots
           path: tests/e2e/visual.spec.ts-snapshots/*-ci.png
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
@@ -132,7 +132,7 @@ jobs:
       - run: pnpm build
       - run: pnpm exec lhci autorun
       # Keep the full reports when a budget fails, so the slow page can be inspected instead of guessed at.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: lighthouse-reports
