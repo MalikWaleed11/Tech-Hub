@@ -42,7 +42,7 @@ jobs:
           test -n "$BACKUP_PASSPHRASE" || { echo "Set the BACKUP_PASSPHRASE repository secret"; exit 1; }
           gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase "$BACKUP_PASSPHRASE" -o backup.dump.gpg backup.dump
           rm backup.dump
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: backup-${{ github.run_id }}
           path: backup.dump.gpg
