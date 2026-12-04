@@ -295,7 +295,7 @@ export async function Process() {
   );
 }
 
-/* ---------- Why Tech-Hub: one ink feature card, then six promises ---------- */
+/* ---------- Why Tech-Hub Launch: one ink feature card, then six promises ---------- */
 
 const PROMISE_ICONS = [LockIcon, MessageIcon, CardIcon, KeyIcon, GlobeIcon, ClockIcon];
 

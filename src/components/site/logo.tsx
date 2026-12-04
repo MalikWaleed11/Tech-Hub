@@ -1,6 +1,7 @@
+import { SITE } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-/** The Tech-Hub mark: a page with its top corner turned into a bracket. Drawn on a 24px grid. */
+/** The Tech-Hub Launch mark: a page with its top corner turned into a bracket. Drawn on a 24px grid. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={cn("size-6 shrink-0", className)} aria-hidden="true">
@@ -35,7 +36,7 @@ export function Wordmark({ className }: { className?: string }) {
       )}
     >
       <LogoMark />
-      <span dir="ltr">Tech-Hub</span>
+      <span dir="ltr">{SITE.name}</span>
     </span>
   );
 }

@@ -1,6 +1,6 @@
-# Tech-Hub
+# Tech-Hub Launch
 
-The website and ordering system for Tech-Hub: a one-person web design business.
+The website and ordering system for Tech-Hub Launch: a one-person web design business.
 
 - **Public site** in English and Arabic: prices, concept work, a free homepage mockup form and FAQ.
 - **Order builder** (`/order`): clients pick a website type and extras, see a fixed price, and send an
@@ -204,7 +204,7 @@ so Claude can push changes there.
 ### B. Vercel (hosting) (done)
 
 The project `tech-hub` in your Vercel team is connected to the GitHub repository, and every push to
-`main` deploys. The site's address is **https://techhub-sites.vercel.app**.
+`main` deploys. The site's address is **https://techhublaunch.vercel.app**.
 
 - [ ] **Decide on Pro.** The team is on the free Hobby plan. Vercel's terms only allow Hobby for
       non-commercial use, so once you take paid orders, upgrade: avatar menu → **Settings** → **Billing**
@@ -248,12 +248,12 @@ openssl rand -base64 32
 - [ ] In Vercel: project → **Settings** → **Environment Variables**. Add each one for
       **Production** and **Preview**:
       `STATUS_LINK_SECRET`, `BETTER_AUTH_SECRET`, `CRON_SECRET`, `IP_HASH_SALT`.
-- `APP_URL` is already set to `https://techhub-sites.vercel.app` for Production. Preview deployments
+- `APP_URL` is already set to `https://techhublaunch.vercel.app` for Production. Preview deployments
   use their own address automatically.
 
 ### E. Admin sign-in (GitHub)
 
-- [ ] Go to https://github.com/settings/developers → **OAuth Apps** → **New OAuth App**. - Application name: `Tech-Hub admin` - Homepage URL: `https://techhub-sites.vercel.app` - Authorization callback URL: `https://techhub-sites.vercel.app/api/auth/callback/github` - Click **Register application**.
+- [ ] Go to https://github.com/settings/developers → **OAuth Apps** → **New OAuth App**. - Application name: `Tech-Hub Launch admin` - Homepage URL: `https://techhublaunch.vercel.app` - Authorization callback URL: `https://techhublaunch.vercel.app/api/auth/callback/github` - Click **Register application**.
 - [ ] Copy the **Client ID** → Vercel variable `GITHUB_CLIENT_ID`.
 - [ ] Click **Generate a new client secret**, copy it straight away → Vercel variable `GITHUB_CLIENT_SECRET`.
 - `ADMIN_GITHUB_ID` is already set to your GitHub account's number. Only that account can ever sign
@@ -277,13 +277,13 @@ openssl rand -base64 32
       alerts.
 - [ ] **API Keys** → **Create API Key** → permission **Sending access** → copy → Vercel variable
       `RESEND_API_KEY`.
-- `EMAIL_FROM` = `Tech-Hub <onboarding@resend.dev>` and `CLIENT_EMAILS_ENABLED` = `false` are
+- `EMAIL_FROM` = `Tech-Hub Launch <onboarding@resend.dev>` and `CLIENT_EMAILS_ENABLED` = `false` are
   already set. Change both after the domain step in K.
 
 ### G. Spam protection (Cloudflare Turnstile, free)
 
 - [ ] Sign up at https://dash.cloudflare.com → **Turnstile** → **Add widget**.
-      Name `Tech-Hub`, hostname `techhub-sites.vercel.app`, mode **Managed** → **Create**.
+      Name `Tech-Hub Launch`, hostname `techhublaunch.vercel.app`, mode **Managed** → **Create**.
 - [ ] Copy the **Site Key** → Vercel variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 - [ ] Copy the **Secret Key** → Vercel variable `TURNSTILE_SECRET_KEY`.
 
@@ -309,7 +309,7 @@ openssl rand -base64 32
       alerts (checked December 2026: 50 monitors, a check every 5 minutes). 1. In Discord, make a second webhook for the same private channel (**Server Settings** →
       **Integrations** → **Webhooks** → **New Webhook** → **Copy Webhook URL**). A separate webhook
       makes it clear which messages come from the uptime monitor. 2. Sign up at https://uptimerobot.com. Open **Integrations** → **Discord** → paste the webhook URL →
-      save it. 3. **New monitor** → type **HTTP(s)** → URL `https://techhub-sites.vercel.app/api/health` → every
+      save it. 3. **New monitor** → type **HTTP(s)** → URL `https://techhublaunch.vercel.app/api/health` → every
       5 minutes → under alert contacts, tick **Discord** (and your email as a backup) → **Create**. 4. Use the plain `/api/health`, not `?deep=1`: the plain check never wakes the database, so it costs
       nothing.
 - [ ] **Errors (optional):** at https://sentry.io create a **Next.js** project, copy its **DSN** → Vercel
@@ -334,7 +334,7 @@ openssl rand -base64 32
       records) → wait for **Verified**.
 - [ ] Add a DMARC record in your DNS: type `TXT`, name `_dmarc`, value
       `v=DMARC1; p=none; rua=mailto:<your email>`.
-- [ ] In Vercel, set `EMAIL_FROM` = `Tech-Hub <hello@<your-domain>>` and `CLIENT_EMAILS_ENABLED` =
+- [ ] In Vercel, set `EMAIL_FROM` = `Tech-Hub Launch <hello@<your-domain>>` and `CLIENT_EMAILS_ENABLED` =
       `true`, then redeploy. Clients now get order emails too.
 
 ### L. Read and decide

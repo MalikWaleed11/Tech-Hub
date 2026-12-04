@@ -5,7 +5,7 @@ import { WEBSITE_TYPES } from "@/config/pricing";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Tech-Hub: a website as good as your business";
+export const alt = "Tech-Hub Launch: a website as good as your business";
 
 /*
   The image renderer shapes Arabic correctly but doesn't reorder MIXED-direction text, so each line is given as
@@ -91,7 +91,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             strokeLinecap="round"
           />
         </svg>
-        TECH-HUB
+        TECH-HUB LAUNCH
       </div>
       <div
         style={{

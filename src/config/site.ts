@@ -6,7 +6,7 @@
 import type { Localized } from "./pricing";
 
 export const SITE = {
-  name: "Tech-Hub",
+  name: "Tech-Hub Launch",
   tagline: { en: "Websites for small businesses", ar: "مواقع للأعمال الصغيرة" } satisfies Localized,
 
   /** Where clients can reach you. Shown on the site and in emails. */

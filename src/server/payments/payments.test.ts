@@ -3,8 +3,8 @@ import { PayPalMeProvider, paypalMeUrl } from "./index";
 
 describe("PayPal.me links", () => {
   test("carry the exact US dollar amount", () => {
-    expect(paypalMeUrl("techhub", 24500)).toBe("https://paypal.me/techhub/245USD");
-    expect(paypalMeUrl("techhub", 24550)).toBe("https://paypal.me/techhub/245.50USD");
+    expect(paypalMeUrl("techhublaunch", 24500)).toBe("https://paypal.me/techhublaunch/245USD");
+    expect(paypalMeUrl("techhublaunch", 24550)).toBe("https://paypal.me/techhublaunch/245.50USD");
     expect(() => paypalMeUrl("x", 0)).toThrow();
   });
 

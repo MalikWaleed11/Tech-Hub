@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import type { CSSProperties } from "react";
 import { SITE } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -86,9 +87,11 @@ export async function SiteFooter() {
       <p
         aria-hidden="true"
         dir="ltr"
+        // The letter count sets the size, so the whole name fits the width whatever it is.
+        style={{ "--wordmark-chars": SITE.name.length } as CSSProperties}
         className="footer-wordmark select-none whitespace-nowrap text-center font-display font-light leading-[0.8] tracking-[-0.06em]"
       >
-        Tech-Hub
+        {SITE.name}
       </p>
     </footer>
   );

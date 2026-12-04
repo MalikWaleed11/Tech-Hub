@@ -30,7 +30,7 @@ env:
   BETTER_AUTH_SECRET: ci-better-auth-secret-000000000000000000
   CRON_SECRET: ci-cron-secret
   IP_HASH_SALT: ci-ip-salt
-  EMAIL_FROM: Tech-Hub <onboarding@resend.dev>
+  EMAIL_FROM: Tech-Hub Launch <onboarding@resend.dev>
   CLIENT_EMAILS_ENABLED: "false"
 
 jobs:

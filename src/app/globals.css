@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Tech-Hub design tokens.
+  Tech-Hub Launch design tokens.
   Every colour is defined once with light-dark(), so dark mode is designed rather than inverted.
   The page follows the system setting; <html data-theme="light|dark"> overrides it (see ThemeScript).
   Use logical properties only (margin-inline, padding-block, inset-inline-start ...) so Arabic mirrors for free.
@@ -27,7 +27,7 @@
     --line: light-dark(#e3e1db, #2a2927);
     --line-strong: light-dark(#8c887f, #6e6a62);
 
-    /* Tech-Hub blue: links, focus, highlights. Main buttons are ink, as in the reference design. */
+    /* Tech-Hub Launch blue: links, focus, highlights. Main buttons are ink, as in the reference design. */
     --accent: #2448ff;
     --accent-hover: light-dark(#1735d9, #4566ff);
     --accent-ink: #ffffff;
@@ -810,7 +810,8 @@ button:hover .nudge-x.flip-rtl:dir(rtl) {
 
 /* Footer wordmark: very large, fading into the page at the bottom edge */
 .footer-wordmark {
-  font-size: clamp(4.5rem, 19vw, 17.5rem);
+  /* A letter of this light face averages about 0.46em wide, so 200vw / letters fills about 92% of the width. */
+  font-size: min(calc(200vw / var(--wordmark-chars, 12)), 17.5rem);
   margin-block-end: -0.08em;
   color: transparent;
   background-image: linear-gradient(

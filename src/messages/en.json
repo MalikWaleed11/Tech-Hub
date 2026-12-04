@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Tech-Hub",
-    "title": "Tech-Hub · Websites for small businesses",
+    "siteName": "Tech-Hub Launch",
+    "title": "Tech-Hub Launch · Websites for small businesses",
     "description": "I design and build fast, phone-first websites for restaurants, clinics, salons, gyms and shops. One fixed price, paid in US dollars through PayPal, and you deal with me directly."
   },
   "common": {
@@ -42,7 +42,7 @@
     "order": "Start your order",
     "orderShort": "Order",
     "menu": "Menu",
-    "home": "Tech-Hub home"
+    "home": "Tech-Hub Launch home"
   },
   "hero": {
     "eyebrow": "Independent web designer · Saudi Arabia",
@@ -59,7 +59,7 @@
     "sceneLabel": "A concept website for a restaurant, shown on a laptop and a phone"
   },
   "promises": {
-    "eyebrow": "Why Tech-Hub",
+    "eyebrow": "Why Tech-Hub Launch",
     "title": "Everything a small business site should be.",
     "featureTitle": "Designed for the phone in your customer's hand.",
     "featureText": "Most visitors arrive on a phone, often from Instagram or Google Maps. I design for that screen first, then make it work just as well on a laptop.",
@@ -93,7 +93,7 @@
   "about": {
     "eyebrow": "About",
     "title": "It's just me, and that's the point.",
-    "body": "Tech-Hub is one person: me. I design and build every site myself, so nothing gets lost between a salesperson, a designer and a developer. The person you message is the person doing the work.",
+    "body": "Tech-Hub Launch is one person: me. I design and build every site myself, so nothing gets lost between a salesperson, a designer and a developer. The person you message is the person doing the work.",
     "points": [
       "A fixed price before I start, never a surprise invoice.",
       "A free homepage mockup before you pay anything.",
@@ -284,7 +284,7 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "language": "Language",
-    "rights": "© {year} Tech-Hub",
+    "rights": "© {year} Tech-Hub Launch",
     "replies": "I reply within {hours} hours, {days}."
   },
   "mobileCta": {
