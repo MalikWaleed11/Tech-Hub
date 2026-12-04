@@ -15,7 +15,7 @@ export async function deliverWithoutDatabase(
   payload: unknown,
   summary: string,
 ): Promise<string | null> {
-  const ref = randomRef("CS").replace("CS-", "FB-");
+  const ref = randomRef("FB");
   const blob = JSON.stringify({ kind, ref, receivedAt: new Date().toISOString(), payload });
   const title = `⚠ ${kind === "order" ? "Order" : "Mockup request"} ${ref} NOT SAVED (database unavailable)`;
   const results = await Promise.allSettled([

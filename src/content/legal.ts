@@ -20,7 +20,7 @@ export const PRIVACY: Record<"en" | "ar", LegalDoc> = {
       {
         heading: "Who I am",
         body: [
-          "Corner Sites is run by one person based in {location}. I decide what happens to the information described here. Contact me at {email} or on Discord ({discord}) about anything in this policy.",
+          "Tech-Hub is run by one person based in {location}. I decide what happens to the information described here. Contact me at {email} or on Discord ({discord}) about anything in this policy.",
         ],
       },
       {
@@ -75,7 +75,7 @@ export const PRIVACY: Record<"en" | "ar", LegalDoc> = {
       {
         heading: "من أنا",
         body: [
-          "يدير Corner Sites شخص واحد مقيم في {location}، وأنا المسؤول عن المعلومات الموضحة هنا. تواصل معي عبر {email} أو على ديسكورد ({discord}) بخصوص أي شيء في هذه السياسة.",
+          "يدير Tech-Hub شخص واحد مقيم في {location}، وأنا المسؤول عن المعلومات الموضحة هنا. تواصل معي عبر {email} أو على ديسكورد ({discord}) بخصوص أي شيء في هذه السياسة.",
         ],
       },
       {

@@ -60,12 +60,12 @@ test("a visitor builds and sends an order, then opens their status page", async 
   await page.getByRole("button", { name: "Send order request" }).last().click();
   await expect(page).toHaveURL(/\/order\/sent/);
   const heading = page.getByRole("heading", { level: 1 });
-  await expect(heading).toContainText(/Order CS-\d{5} is in\./);
+  await expect(heading).toContainText(/Order TH-\d{5} is in\./);
   await expectNoA11yViolations(page, "sent page");
 
   const statusUrl = ((await page.locator("p[dir=ltr]").first().textContent()) ?? "").trim();
   await page.goto(statusUrl);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Order CS-\d{5}/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Order TH-\d{5}/);
   await expect(page.getByText("I'm reviewing your order.")).toBeVisible();
   await expectNoA11yViolations(page, "status page");
   // KNOWN ISSUE (docs/known-issues.md): after a full order flow in the same tab, React occasionally reports a

@@ -51,7 +51,7 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
   return (
     <main className="container-page flex flex-col gap-20 py-16">
       <header className="flex flex-col gap-4">
-        <p className="eyebrow">Corner Sites</p>
+        <p className="eyebrow">Tech-Hub</p>
         <h1 className="text-4xl">Design system</h1>
         <p className="max-w-[60ch] text-lg text-ink-2">
           Tokens and components every page is built from. Restraint over decoration: one action colour, a

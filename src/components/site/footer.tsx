@@ -88,7 +88,7 @@ export async function SiteFooter() {
         dir="ltr"
         className="footer-wordmark select-none whitespace-nowrap text-center font-display font-light leading-[0.8] tracking-[-0.06em]"
       >
-        Corner Sites
+        Tech-Hub
       </p>
     </footer>
   );

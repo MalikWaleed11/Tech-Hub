@@ -23,7 +23,7 @@ export function alternates(locale: string, path: string): Metadata["alternates"]
 export function openGraph(locale: string, title: string, description: string): Metadata["openGraph"] {
   return {
     type: "website",
-    siteName: "Corner Sites",
+    siteName: "Tech-Hub",
     title,
     description,
     locale: locale === "ar" ? "ar_SA" : "en_US",

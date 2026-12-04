@@ -39,7 +39,7 @@ export async function isOwner(userId: string): Promise<boolean> {
 function build() {
   const e = env();
   return betterAuth({
-    appName: "Corner Sites admin",
+    appName: "Tech-Hub admin",
     baseURL: e.APP_URL,
     basePath: "/api/auth",
     secret: e.BETTER_AUTH_SECRET,

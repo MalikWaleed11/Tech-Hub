@@ -22,8 +22,8 @@ export function safeEqual(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-/** A random 5-digit reference with the given prefix, e.g. CS-48213. */
-export function randomRef(prefix: "CS" | "MR"): string {
+/** A random 5-digit reference with the given prefix: TH- orders, MR- mockup requests, FB- unsaved fallbacks. */
+export function randomRef(prefix: "TH" | "MR" | "FB"): string {
   return `${prefix}-${randomInt(10000, 100000)}`;
 }
 

@@ -1,9 +1,9 @@
 {
-  "name": "corner-sites",
+  "name": "tech-hub",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Corner Sites: website, ordering system and admin for a one-person web design business.",
+  "description": "Tech-Hub: website, ordering system and admin for a one-person web design business.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12.0"
@@ -19,7 +19,7 @@
     "test:integration": "vitest run --project integration",
     "test:watch": "vitest --project unit",
     "e2e": "playwright test",
-    "e2e:update": "playwright test --update-snapshots",
+    "e2e:update": "playwright test --update-snapshots=all",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "check:all": "pnpm check && pnpm test:integration && pnpm e2e",
     "db:generate": "drizzle-kit generate",

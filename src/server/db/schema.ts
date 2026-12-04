@@ -4,7 +4,7 @@
  * Rules:
  * - Money is integer US cents (`*_cents`) plus a currency column. Never floats.
  * - Exchange rates are exact decimal strings (text), with the date and source.
- * - IDs are UUIDv7 (time-sortable). Orders also get a short human reference like CS-48213.
+ * - IDs are UUIDv7 (time-sortable). Orders also get a short human reference like TH-48213.
  * - Every table has created_at and updated_at.
  * - order_events and admin_audit are append-only (enforced by triggers in the migrations).
  * - Order status changes are checked by a trigger that mirrors src/core/order-status.ts.
@@ -103,7 +103,10 @@ export const orders = pgTable(
   "orders",
   {
     id: id(),
-    /** Short human reference, e.g. CS-48213. Not a secret: the status link uses a separate token. */
+    /**
+     * Short human reference, e.g. TH-48213. Not a secret: the status link uses a separate token.
+     * New orders get TH-; CS- is still accepted because the business was first called Corner Sites.
+     */
     ref: text("ref").notNull(),
     /** SHA-256 of the status-link token. The token itself is derived with HMAC and never stored. */
     statusTokenHash: text("status_token_hash").notNull(),
@@ -143,7 +146,7 @@ export const orders = pgTable(
     index("orders_status_created_idx").on(t.status, t.createdAt),
     index("orders_created_idx").on(t.createdAt),
     index("orders_client_idx").on(t.clientId),
-    check("orders_ref_format", sql`${t.ref} ~ '^CS-[0-9]{5}$'`),
+    check("orders_ref_format", sql`${t.ref} ~ '^(TH|CS)-[0-9]{5}$'`),
     check("orders_currency_usd", sql`${t.currency} = 'USD'`),
     check(
       "orders_amounts_non_negative",

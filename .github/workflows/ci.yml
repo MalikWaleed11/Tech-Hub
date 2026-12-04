@@ -30,7 +30,7 @@ env:
   BETTER_AUTH_SECRET: ci-better-auth-secret-000000000000000000
   CRON_SECRET: ci-cron-secret
   IP_HASH_SALT: ci-ip-salt
-  EMAIL_FROM: Corner Sites <onboarding@resend.dev>
+  EMAIL_FROM: Tech-Hub <onboarding@resend.dev>
   CLIENT_EMAILS_ENABLED: "false"
 
 jobs:
@@ -101,7 +101,7 @@ jobs:
       - if: ${{ !inputs.update_screenshots }}
         run: pnpm e2e
       - if: ${{ inputs.update_screenshots }}
-        run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots
+        run: pnpm exec playwright test tests/e2e/visual.spec.ts --update-snapshots=all
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.update_screenshots }}
         with:

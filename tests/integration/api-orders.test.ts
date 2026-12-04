@@ -45,7 +45,7 @@ describe("POST /api/orders", () => {
     const res = await POST(request(valid));
     expect(res.status).toBe(201);
     const data = await res.json();
-    expect(data.ref).toMatch(/^CS-\d{5}$/);
+    expect(data.ref).toMatch(/^TH-\d{5}$/);
     expect(data.totalCents).toBe(15000 + 6000);
     expect(data.statusUrl).toMatch(/\/s\/[A-Za-z0-9_-]{32}$/);
     const [row] = await db().select().from(orders).where(eq(orders.ref, data.ref));

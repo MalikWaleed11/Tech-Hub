@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Corner Sites design tokens.
+  Tech-Hub design tokens.
   Every colour is defined once with light-dark(), so dark mode is designed rather than inverted.
   The page follows the system setting; <html data-theme="light|dark"> overrides it (see ThemeScript).
   Use logical properties only (margin-inline, padding-block, inset-inline-start ...) so Arabic mirrors for free.
@@ -27,7 +27,7 @@
     --line: light-dark(#e3e1db, #2a2927);
     --line-strong: light-dark(#8c887f, #6e6a62);
 
-    /* Corner Sites blue: links, focus, highlights. Main buttons are ink, as in the reference design. */
+    /* Tech-Hub blue: links, focus, highlights. Main buttons are ink, as in the reference design. */
     --accent: #2448ff;
     --accent-hover: light-dark(#1735d9, #4566ff);
     --accent-ink: #ffffff;

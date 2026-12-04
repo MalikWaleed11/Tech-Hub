@@ -31,7 +31,7 @@ const schema = z
     ADMIN_GITHUB_ID: optional,
     DISCORD_WEBHOOK_URL: optional.pipe(z.url().optional()),
     RESEND_API_KEY: optional,
-    EMAIL_FROM: z.string().default("Corner Sites <onboarding@resend.dev>"),
+    EMAIL_FROM: z.string().default("Tech-Hub <onboarding@resend.dev>"),
     CLIENT_EMAILS_ENABLED: bool,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional,
     TURNSTILE_SECRET_KEY: optional,

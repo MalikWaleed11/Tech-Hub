@@ -14,7 +14,7 @@ import { sampleOrder } from "../support/factories";
 describe("createOrder", () => {
   test("saves the order, a snapshot of every line, the first event and the notifications together", async () => {
     const created = await createOrder(sampleOrder());
-    expect(created.ref).toMatch(/^CS-\d{5}$/);
+    expect(created.ref).toMatch(/^TH-\d{5}$/);
     expect(created.totalCents).toBe(40000 + 5000 + 4000);
     expect(created.depositCents).toBe(24500);
 

@@ -56,6 +56,19 @@ describe("database integrity rules", () => {
     );
   });
 
+  test("references are TH- or the older CS-, with five digits, and nothing else", async () => {
+    const { id } = await createOrder(sampleOrder());
+    const [row] = await db().select().from(orders).where(eq(orders.id, id));
+    const insertWithRef = (ref: string, n: number) =>
+      db()
+        .insert(orders)
+        .values({ ...row!, id: `0193b6d0-0000-7000-8000-00000000010${n}`, ref, statusTokenHash: `ref-${n}` });
+    await insertWithRef("TH-00003", 1);
+    await insertWithRef("CS-00003", 2);
+    await expectDbError(insertWithRef("XX-00003", 3), /orders_ref_format/);
+    await expectDbError(insertWithRef("TH-0003", 4), /orders_ref_format/);
+  });
+
   test("amounts can never be edited after the order is placed", async () => {
     const { id } = await createOrder(sampleOrder());
     await expectDbError(

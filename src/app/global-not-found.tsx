@@ -3,7 +3,7 @@ import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Page not found · Corner Sites",
+  title: "Page not found · Tech-Hub",
   robots: { index: false },
 };
 

@@ -213,7 +213,7 @@ async function findByIdempotencyKey(key: string, requestHash: string): Promise<C
 
 async function uniqueRef(tx: Tx): Promise<string> {
   for (let i = 0; i < 20; i++) {
-    const ref = randomRef("CS");
+    const ref = randomRef("TH");
     const [taken] = await tx.select({ id: orders.id }).from(orders).where(eq(orders.ref, ref)).limit(1);
     if (!taken) return ref;
   }

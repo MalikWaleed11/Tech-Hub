@@ -2,7 +2,7 @@
 export function GET() {
   return Response.json(
     {
-      name: "Corner Sites admin",
+      name: "Tech-Hub admin",
       short_name: "Admin",
       start_url: "/admin",
       scope: "/admin",

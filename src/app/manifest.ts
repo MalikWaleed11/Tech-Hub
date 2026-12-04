@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 /** Lets visitors install the site on their phone's home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Corner Sites · Websites for small businesses",
-    short_name: "Corner Sites",
+    name: "Tech-Hub · Websites for small businesses",
+    short_name: "Tech-Hub",
     description: "Websites for restaurants, salons, clinics, gyms and shops, with fixed prices.",
     start_url: "/",
     display: "standalone",

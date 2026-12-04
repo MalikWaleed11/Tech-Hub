@@ -8,7 +8,7 @@ import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Admin · Corner Sites", template: "%s · Admin" },
+  title: { default: "Admin · Tech-Hub", template: "%s · Admin" },
   robots: { index: false, follow: false },
   manifest: "/admin/manifest.webmanifest",
 };

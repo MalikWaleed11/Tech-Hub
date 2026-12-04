@@ -42,6 +42,6 @@ export async function GET(req: Request) {
     });
   }
   return new Response(JSON.stringify(all, null, 2), {
-    headers: headers(`corner-sites-${stamp}.json`, "application/json"),
+    headers: headers(`tech-hub-${stamp}.json`, "application/json"),
   });
 }
